@@ -1,8 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState, type ComponentType } from 'react';
-import { usePathname } from 'next/navigation';
+import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react';
+import dynamic from 'next/dynamic';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { usePlaytestStore } from '@/lib/store';
+import { bindSoundEngineToStore } from '@/lib/audio/soundEngine';
 import {
   AdaptiveQualityManager,
   detectEnvironmentCapabilities,
@@ -19,11 +21,23 @@ export interface PersistentSceneProps {
 }
 
 /**
- * Phase 4 Extension Seam:
- * Phase 4 registers its R3F Overworld + Paint Reveal + Portal scene component here
- * without altering the host lifecycle, visibility pausing, or quality manager.
+ * Dynamically imported Phase 4 WebGL Scene (ssr: false).
+ * Only rendered when `mode !== 'recruiter' && resolvedTier !== 'off'`,
+ * keeping initial critical JS < 200 kB and guaranteeing ZERO WebGL in Recruiter Mode.
  */
-let registeredSceneComponent: ComponentType<PersistentSceneProps> | null = null;
+const DynamicPlaytestScene = dynamic<PersistentSceneProps>(
+  () => import('@/components/canvas/PlaytestScene').then((mod) => mod.PlaytestScene),
+  { ssr: false, loading: () => null }
+);
+
+/**
+ * Phase 4 Extension Seam:
+ * Defaults cleanly to `DynamicPlaytestScene`, while allowing tests or custom
+ * scene modules to override via `registerPersistentScene` without altering
+ * lifecycle, visibility pausing, context-loss recovery, or AdaptiveQualityManager.
+ */
+let registeredSceneComponent: ComponentType<PersistentSceneProps> | null =
+  DynamicPlaytestScene;
 
 export function registerPersistentScene(
   component: ComponentType<PersistentSceneProps>
@@ -33,6 +47,9 @@ export function registerPersistentScene(
 
 export function PersistentCanvasHost() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const isFastUrlMode = searchParams.get('mode') === 'fast';
+
   const mode = usePlaytestStore((s) => s.mode);
   const qualityTier = usePlaytestStore((s) => s.qualityTier);
   const resolvedTier = usePlaytestStore((s) => s.resolvedTier);
@@ -41,10 +58,23 @@ export function PersistentCanvasHost() {
   const syncQualitySnapshot = usePlaytestStore((s) => s.syncQualitySnapshot);
   const setQualityTier = usePlaytestStore((s) => s.setQualityTier);
 
+  const [capabilitiesReady, setCapabilitiesReady] = useState(false);
   const [isDocumentHidden, setIsDocumentHidden] = useState(false);
   const [contextLost, setContextLost] = useState(false);
   const managerRef = useRef<AdaptiveQualityManager | null>(null);
   const hostRef = useRef<HTMLDivElement>(null);
+  const frameSyncCounterRef = useRef(0);
+  const sawRecruiterRef = useRef(false);
+
+  if (mode === 'recruiter') {
+    sawRecruiterRef.current = true;
+  }
+  const blockForInitialFastUrl = isFastUrlMode && !sawRecruiterRef.current;
+
+  // Bind opt-in Web Audio engine to Zustand store once across all routes
+  useEffect(() => {
+    return bindSoundEngineToStore();
+  }, []);
 
   // Initialize AdaptiveQualityManager once on mount
   useEffect(() => {
@@ -59,6 +89,7 @@ export function PersistentCanvasHost() {
       dprCap: snap.dprCap,
       userOverride: snap.userOverride,
     });
+    setCapabilitiesReady(true);
   }, [syncQualitySnapshot]);
 
   // Sync user qualityTier override into manager
@@ -109,13 +140,19 @@ export function PersistentCanvasHost() {
     };
   }, [setQualityTier]);
 
-  // Lightweight 60-frame boot benchmark & rolling monitor when no R3F scene is mounted yet
+  // Lightweight fallback 60-frame benchmark ONLY if no scene component is registered
   useEffect(() => {
-    if (mode === 'recruiter' || resolvedTier === 'off' || isDocumentHidden) {
+    if (
+      !capabilitiesReady ||
+      blockForInitialFastUrl ||
+      mode === 'recruiter' ||
+      resolvedTier === 'off' ||
+      isDocumentHidden
+    ) {
       return;
     }
     if (registeredSceneComponent) {
-      // Phase 4 scene drives onFrameDelta directly from useFrame
+      // Active R3F scene drives onFrameDelta directly from useFrame
       return;
     }
 
@@ -146,10 +183,44 @@ export function PersistentCanvasHost() {
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [mode, resolvedTier, isDocumentHidden, syncQualitySnapshot]);
+  }, [
+    capabilitiesReady,
+    blockForInitialFastUrl,
+    mode,
+    resolvedTier,
+    isDocumentHidden,
+    syncQualitySnapshot,
+  ]);
 
-  // Unmount completely in Recruiter Mode or Off tier
-  if (mode === 'recruiter' || resolvedTier === 'off' || contextLost) {
+  // Stable callback feeding real R3F frame deltas into AdaptiveQualityManager
+  const handleFrameDelta = useCallback(
+    (deltaMs: number) => {
+      const manager = managerRef.current;
+      if (!manager) return;
+      manager.recordFrame(deltaMs);
+      frameSyncCounterRef.current += 1;
+      if (frameSyncCounterRef.current % 30 === 0) {
+        const snap = manager.getSnapshot();
+        syncQualitySnapshot({
+          resolvedTier: snap.resolvedTier,
+          fps: snap.fps,
+          resolutionScale: snap.resolutionScale,
+          dprCap: snap.dprCap,
+          userOverride: snap.userOverride,
+        });
+      }
+    },
+    [syncQualitySnapshot]
+  );
+
+  // Unmount completely (and skip dynamic PlaytestScene import) in Recruiter Mode, ?mode=fast, Off tier, or pre-init
+  if (
+    !capabilitiesReady ||
+    blockForInitialFastUrl ||
+    mode === 'recruiter' ||
+    resolvedTier === 'off' ||
+    contextLost
+  ) {
     return null;
   }
 
@@ -171,11 +242,7 @@ export function PersistentCanvasHost() {
           resolutionScale={resolutionScale}
           dprCap={dprCap}
           paused={isDocumentHidden}
-          onFrameDelta={(deltaMs) => {
-            const manager = managerRef.current;
-            if (!manager) return;
-            manager.recordFrame(deltaMs);
-          }}
+          onFrameDelta={handleFrameDelta}
         />
       ) : null}
     </div>
