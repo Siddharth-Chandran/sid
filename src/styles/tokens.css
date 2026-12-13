@@ -1,0 +1,201 @@
+/* ==========================================================================
+   DESIGN TOKENS — THE PLAYTEST
+   Single source of truth synced 1:1 with DESIGN.md.
+   Zero decorative gradients. Zero glassmorphism. Zero Inter/Roboto/Space Grotesk.
+   ========================================================================== */
+
+:root {
+  /* Native UI color-scheme (Dark Experience default) */
+  color-scheme: dark;
+
+  /* 2.1 Core Theme Modes — Dark Experience (Default) */
+  --color-bg-ground: #0C0D10;
+  --color-bg-surface: #1A1C22;
+  --color-bg-elevated: #23262F;
+  --color-border-hairline: #2A2D36;
+  --color-border-interactive: #8A8F98;
+  --color-text-primary: #E9E7E1;
+  --color-text-muted: #8A8F98;
+  --color-accent: #C6F432;
+  --color-accent-ink: #0C0D10;
+  --color-accent-tint: #202712;
+  --color-rare: #FF2BD6;
+
+  /* 2.2 Eight Project World Palettes */
+  --world-thunder-warrior-surface: #171C22;
+  --world-thunder-warrior-primary: #F5A623;
+  --world-thunder-warrior-secondary: #38A3A5;
+  --world-thunder-warrior-ink: #F7F3E8;
+
+  --world-soccer-super-striker-surface: #132A1E;
+  --world-soccer-super-striker-primary: #35B558;
+  --world-soccer-super-striker-secondary: #F2B705;
+  --world-soccer-super-striker-ink: #F5F7F2;
+
+  --world-teli-x-pot-surface: #1F1917;
+  --world-teli-x-pot-primary: #E85D3F;
+  --world-teli-x-pot-secondary: #24B5B0;
+  --world-teli-x-pot-ink: #F7EFE6;
+
+  --world-root-in-love-surface: #1D1712;
+  --world-root-in-love-primary: #6CCB5F;
+  --world-root-in-love-secondary: #4BB3E3;
+  --world-root-in-love-ink: #F4EFE6;
+
+  --world-bone-voyage-surface: #1C1214;
+  --world-bone-voyage-primary: #F05945;
+  --world-bone-voyage-secondary: #F2C14E;
+  --world-bone-voyage-ink: #F2ECE1;
+
+  --world-press-start-to-play-surface: #141918;
+  --world-press-start-to-play-primary: #F4D03F;
+  --world-press-start-to-play-secondary: #F06459;
+  --world-press-start-to-play-ink: #EDF0E6;
+
+  --world-top-of-tetris-surface: #151B24;
+  --world-top-of-tetris-primary: #2EC4B6;
+  --world-top-of-tetris-secondary: #F39237;
+  --world-top-of-tetris-ink: #EAEFF5;
+
+  --world-moon-is-cheese-surface: #141A24;
+  --world-moon-is-cheese-primary: #F4C44E;
+  --world-moon-is-cheese-secondary: #E38B3B;
+  --world-moon-is-cheese-ink: #FAF3DF;
+
+  /* 3.1 Font Roles (self-hosted WOFF2 via @fontsource) */
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-pixel: 'Silkscreen', 'Fragment Mono', monospace;
+
+  /* 3.2 Type Scale (Desktop 1440px default) */
+  --text-display-xl: clamp(2.5rem, 1.8rem + 2.6vw, 4rem);
+  --text-display-lg: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+  --text-heading-md: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  --text-heading-sm: clamp(1.25rem, 1.18rem + 0.25vw, 1.375rem);
+  --text-body-lg: clamp(1.0625rem, 1.03rem + 0.12vw, 1.125rem);
+  --text-body-md: 1rem;
+  --text-ui-sm: 0.875rem;
+  --text-mono-md: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+  --text-mono-xs: 0.75rem;
+
+  --leading-body: 1.6;
+  --tracking-body: 0em;
+
+  /* 4.1 8-pt Grid & Spacing Tokens */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  --container-max: 1280px;
+  --hud-height: 44px;
+
+  /* Border Radius Scale */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-full: 9999px;
+
+  /* 5.2 Emil Kowalski Motion Tokens */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-smooth: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --dur-press: 140ms;
+  --dur-ui: 180ms;
+  --dur-panel-enter: 260ms;
+  --dur-panel-exit: 180ms;
+  --dur-portal: 850ms;
+
+  --scale-enter-from: 0.94;
+  --scale-press: 0.97;
+  --trigger-origin: center;
+
+  accent-color: var(--color-accent);
+}
+
+/* Light Recruiter Theme (`?mode=fast` / explicit light toggle) */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg-ground: #F4F3EE;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-elevated: #ECEAE3;
+  --color-border-hairline: #D2D4D9;
+  --color-border-interactive: #767B84;
+  --color-text-primary: #0C0D10;
+  --color-text-muted: #4E535E;
+  --color-accent: #2E5200;
+  --color-accent-ink: #F4F3EE;
+  --color-accent-tint: #E5F0C2;
+  --color-rare: #A80088;
+}
+
+/* Respect prefers-color-scheme: light automatically in Recruiter mode unless explicitly dark */
+@media (prefers-color-scheme: light) {
+  :root[data-mode='recruiter']:not([data-theme='dark']) {
+    color-scheme: light;
+    --color-bg-ground: #F4F3EE;
+    --color-bg-surface: #FFFFFF;
+    --color-bg-elevated: #ECEAE3;
+    --color-border-hairline: #D2D4D9;
+    --color-border-interactive: #767B84;
+    --color-text-primary: #0C0D10;
+    --color-text-muted: #4E535E;
+    --color-accent: #2E5200;
+    --color-accent-ink: #F4F3EE;
+    --color-accent-tint: #E5F0C2;
+    --color-rare: #A80088;
+  }
+}
+
+/* High Contrast Mode (WCAG AAA reinforcement) */
+:root[data-contrast='high'] {
+  --color-border-hairline: #8A8F98;
+  --color-border-interactive: #E9E7E1;
+  --color-text-muted: #D4D2CC;
+}
+
+:root[data-theme='light'][data-contrast='high'] {
+  --color-border-hairline: #767B84;
+  --color-border-interactive: #0C0D10;
+  --color-text-muted: #22252C;
+}
+
+/* Readable Font Mode (Pause Menu -> Access) */
+:root[data-readable='true'] {
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-pixel: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --leading-body: 1.7;
+  --tracking-body: 0.01em;
+}
+
+/* Reduced Motion & Calm Mode */
+:root[data-motion='reduced'],
+:root[data-motion='calm'] {
+  --dur-press: 80ms;
+  --dur-ui: 120ms;
+  --dur-panel-enter: 160ms;
+  --dur-panel-exit: 120ms;
+  --dur-portal: 160ms;
+  --scale-enter-from: 1;
+  --scale-press: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='normal']) {
+    --dur-press: 80ms;
+    --dur-ui: 120ms;
+    --dur-panel-enter: 160ms;
+    --dur-panel-exit: 120ms;
+    --dur-portal: 160ms;
+    --scale-enter-from: 1;
+    --scale-press: 1;
+  }
+}
