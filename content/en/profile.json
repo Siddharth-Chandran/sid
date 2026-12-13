@@ -1,0 +1,161 @@
+{
+  "locale": "en",
+  "name": "Karthic Chandran",
+  "role": "Game Designer",
+  "location": "Bangalore",
+  "taglines": {
+    "oldSiteVerbatim": "Game Designer specialising in gameplay, systems and level design, with experience shipping 10+ 3D games across multiple genres.",
+    "draftPositioning": "Game designer. Systems, levels, economies. 10+ 3D games shipped.",
+    "draftApprovalStatus": "[[NEEDS: owner approval of draft positioning and title copy]]",
+    "positioningEdgeSummary": "Systems-first designer who ships, collaborates directly with engineers (C#, shaders, engine tooling), understands young audiences and learning curves, and brings an engineering background."
+  },
+  "resume": {
+    "localPdfPath": "/resume/Karthic-Chandran-Game-Designer-Resume.pdf",
+    "sourceNote": "Previously linked to Google Drive on Framer site; host PDF locally on new site.",
+    "gapMarker": "[[NEEDS: latest résumé PDF file from Karthic to host locally]]"
+  },
+  "contact": {
+    "email": "karthicchandran33@gmail.com",
+    "phone": "+91 94005 49107",
+    "phoneDisplayRule": {
+      "pdfOnly": true,
+      "reason": "Recommended to keep phone number in the downloadable résumé PDF only to reduce spam risk.",
+      "gapMarker": "[[NEEDS: confirm whether +91 94005 49107 stays PDF-only or is shown publicly]]"
+    },
+    "channels": [
+      {
+        "type": "email",
+        "label": "Email",
+        "value": "karthicchandran33@gmail.com",
+        "href": "mailto:karthicchandran33@gmail.com"
+      },
+      {
+        "type": "phone",
+        "label": "Phone",
+        "value": "+91 94005 49107",
+        "pdfOnly": true,
+        "note": "09400549107; held in résumé PDF only pending owner confirmation."
+      },
+      {
+        "type": "itch",
+        "label": "itch.io",
+        "value": "karthicc.itch.io",
+        "href": "https://karthicc.itch.io"
+      },
+      {
+        "type": "linkedin",
+        "label": "LinkedIn",
+        "value": "linkedin.com/in/karthic-chandran",
+        "href": "https://www.linkedin.com/in/karthic-chandran"
+      },
+      {
+        "type": "old-portfolio",
+        "label": "Previous Portfolio",
+        "value": "karthicchandrane.framer.website",
+        "href": "https://karthicchandrane.framer.website",
+        "note": "Reference inventory only; never hotlink assets."
+      }
+    ]
+  },
+  "experience": [
+    {
+      "id": "terrabyte-playshifu-designer",
+      "role": "Game Designer",
+      "company": "Terrabyte Technologies Pvt Ltd (Playshifu)",
+      "location": "Bangalore",
+      "startDate": "Dec 2023",
+      "endDate": "Jul 2025",
+      "highlights": [
+        "Designed mobile 3D games across sports, racing, roguelike, casual, and AR genres for children and teens on the Terra platform.",
+        "Led end-to-end design across multiple titles: core mechanics, controls, level progression, AI behaviours, combat, multiplayer, and in-game economies.",
+        "Built spline-based track systems, roguelike progression systems, and AI rubber-banding for racing.",
+        "Authored design documents and worked alongside engineers, artists, and external agencies.",
+        "Contributed to Terra's custom 3D engine, instant build system, and UGC logic tools.",
+        "Improved retention, completion rate, and session time."
+      ],
+      "metricsNote": "[[NEEDS: specific retention, completion rate, or session time figures if shareable under NDA]]"
+    },
+    {
+      "id": "playshifu-intern",
+      "role": "Game Design Intern",
+      "company": "Playshifu",
+      "location": "Bangalore",
+      "startDate": "Jun 2023",
+      "endDate": "Dec 2023",
+      "highlights": [
+        "Designed obby, puzzle, and educational mobile games for ages 6–13.",
+        "Created kid-friendly levels and loops focused on onboarding, difficulty balancing, and learning curves.",
+        "Conducted playtesting, behaviour analysis, and iterative tuning.",
+        "Supported production with GDDs, shaders, VFX, and audio integration."
+      ],
+      "metricsNote": "No quantitative metrics stated in résumé."
+    }
+  ],
+  "education": [
+    {
+      "id": "nid-bengaluru",
+      "degree": "M.Des Digital Game Design",
+      "institution": "NID Bengaluru",
+      "startYear": "2021",
+      "endYear": "2024",
+      "graduationProjectTitle": "Designing Multiplayer Games where Fun and Cognitive Growth Unite"
+    },
+    {
+      "id": "nit-calicut",
+      "degree": "B.Tech Production Engineering",
+      "institution": "NIT Calicut",
+      "startYear": "2016",
+      "endYear": "2020",
+      "graduationProjectTitle": "Bio-degradable Implants in Orthopedic Fixation"
+    }
+  ],
+  "awards": [
+    {
+      "id": "xbox-game-camp-asia",
+      "title": "Xbox Game Studios Game Camp (Asia) Recognition",
+      "organization": "Xbox Game Studios",
+      "year": "[[NEEDS: year of Xbox Game Studios Game Camp Asia recognition]]",
+      "description": "Recognised for developing and pitching a game."
+    },
+    {
+      "id": "byog-2022-third-prize",
+      "title": "3rd Prize, BYOG 2022 Game Jam",
+      "organization": "IGDC",
+      "year": "2022",
+      "projectSlug": "press-start-to-play",
+      "description": "Awarded 3rd prize at BYOG 2022 game jam by IGDC for Press Start to Play."
+    }
+  ],
+  "skills": {
+    "gameProduction": [
+      "Level design",
+      "Narrative design",
+      "Game design documentation",
+      "Economy design",
+      "Game design principles"
+    ],
+    "engines": [
+      "Unity",
+      "Unreal"
+    ],
+    "programming": [
+      "Shader Graph",
+      "C#",
+      "Visual scripting"
+    ],
+    "software": [
+      "Adobe CC",
+      "Figma",
+      "Blender",
+      "Notion",
+      "Google Docs/Slides",
+      "GitHub"
+    ]
+  },
+  "languages": [
+    "English",
+    "Hindi",
+    "Malayalam",
+    "Tamil"
+  ]
+}

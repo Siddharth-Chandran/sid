@@ -1,0 +1,38 @@
+{
+  "defaultLocale": "en",
+  "activeLocales": ["en"],
+  "locales": [
+    {
+      "code": "en",
+      "name": "English",
+      "nativeName": "English",
+      "direction": "ltr",
+      "status": "active",
+      "fallback": "en"
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "nativeName": "हिन्दी",
+      "direction": "ltr",
+      "status": "planned",
+      "fallback": "en"
+    },
+    {
+      "code": "ml",
+      "name": "Malayalam",
+      "nativeName": "മലയാളം",
+      "direction": "ltr",
+      "status": "planned",
+      "fallback": "en"
+    },
+    {
+      "code": "ta",
+      "name": "Tamil",
+      "nativeName": "தமிழ்",
+      "direction": "ltr",
+      "status": "planned",
+      "fallback": "en"
+    }
+  ]
+}

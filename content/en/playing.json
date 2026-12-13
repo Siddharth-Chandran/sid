@@ -1,0 +1,17 @@
+{
+  "locale": "en",
+  "isEmptyProductionState": true,
+  "emptyStateCopy": {
+    "heading": "Player Profile — Awaiting Loadout",
+    "body": "Karthic hasn't populated his live play log yet. Rather than invent favourite games or hours played, this shelf stays honest until he sends his real list.",
+    "gapMarker": "[[NEEDS: now playing (<=3), Hall of Fame (top 10), genre radar, Design lessons I stole, controller preference, gaming timeline from Karthic]]"
+  },
+  "nowPlayingMax": 3,
+  "nowPlaying": [],
+  "hallOfFameMax": 10,
+  "hallOfFame": [],
+  "genreRadar": [],
+  "designLessonsIStole": [],
+  "controllerPreference": "[[NEEDS: preferred controller / input setup from Karthic]]",
+  "gamingTimeline": []
+}

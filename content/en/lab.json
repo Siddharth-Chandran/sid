@@ -1,0 +1,222 @@
+{
+  "locale": "en",
+  "title": "Systems Lab",
+  "subtitle": "Interactive design instruments. Tune parameters, inspect curves, and export JSON snapshots. All values here are illustrative models.",
+  "instruments": [
+    {
+      "id": "rubber-band-racer",
+      "priority": "P1",
+      "title": "Rubber-band Racer",
+      "relatedProjectSlug": "thunder-warrior",
+      "illustrative": true,
+      "illustrativeNotice": "Illustrative model using invented parameters. Does not expose proprietary Terra / Playshifu tuning values.",
+      "summary": "Explore how AI catch-up strength, boost windows, and leader drag keep packs tight without feeling rigged.",
+      "shippedWorkCaption": "[[NEEDS: two-line caption written by Karthic connecting this instrument to his shipped racing work]]",
+      "parameters": [
+        {
+          "key": "catchUpGain",
+          "label": "Trailing AI Catch-Up Gain",
+          "unit": "%",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "defaultValue": 14,
+          "description": "Extra speed multiplier applied to trailing AI racers per 10m gap."
+        },
+        {
+          "key": "leaderDrag",
+          "label": "Leader Pace Damping",
+          "unit": "%",
+          "min": 0,
+          "max": 25,
+          "step": 1,
+          "defaultValue": 6,
+          "description": "Subtle speed cap on far-ahead AI to preserve pack tension."
+        },
+        {
+          "key": "assistDeadzoneMeters",
+          "label": "Fairness Deadzone",
+          "unit": "m",
+          "min": 0,
+          "max": 50,
+          "step": 2,
+          "defaultValue": 16,
+          "description": "Distance window around the player where rubber-banding stays inactive."
+        }
+      ],
+      "exportableJson": true
+    },
+    {
+      "id": "economy-faucet-sink",
+      "priority": "P1",
+      "title": "Economy Faucet & Sink",
+      "relatedProjectSlug": "root-in-love",
+      "illustrative": true,
+      "illustrativeNotice": "Illustrative economy simulator with invented numbers for interactive tuning.",
+      "summary": "Balance resource inflow (faucets) against drain and upgrade costs (sinks) across a session timeline.",
+      "shippedWorkCaption": "[[NEEDS: two-line caption written by Karthic connecting this instrument to his economy design work]]",
+      "parameters": [
+        {
+          "key": "faucetRate",
+          "label": "Resource Inflow Rate",
+          "unit": "/sec",
+          "min": 1,
+          "max": 25,
+          "step": 0.5,
+          "defaultValue": 8,
+          "description": "Base resource units generated per second from pickups or nodes."
+        },
+        {
+          "key": "baseDrain",
+          "label": "Passive Drain",
+          "unit": "/sec",
+          "min": 0.5,
+          "max": 15,
+          "step": 0.5,
+          "defaultValue": 4,
+          "description": "Continuous resource consumption while active."
+        },
+        {
+          "key": "upgradeSinkMultiplier",
+          "label": "Upgrade Cost Escalation",
+          "unit": "x",
+          "min": 1.1,
+          "max": 2.5,
+          "step": 0.05,
+          "defaultValue": 1.45,
+          "description": "Geometric scaling factor applied to each subsequent upgrade tier."
+        }
+      ],
+      "exportableJson": true
+    },
+    {
+      "id": "difficulty-vs-skill",
+      "priority": "P1",
+      "title": "Difficulty vs. Skill",
+      "relatedProjectSlug": "moon-is-cheese",
+      "illustrative": true,
+      "illustrativeNotice": "Illustrative pacing curve model with invented values.",
+      "summary": "Map challenge intensity against expected player mastery to spot boredom valleys and frustration spikes.",
+      "shippedWorkCaption": "[[NEEDS: two-line caption written by Karthic connecting this instrument to his onboarding and difficulty work]]",
+      "parameters": [
+        {
+          "key": "onboardingSlope",
+          "label": "Onboarding Ramp",
+          "unit": "slope",
+          "min": 0.2,
+          "max": 2.0,
+          "step": 0.1,
+          "defaultValue": 0.8,
+          "description": "How quickly new mechanics are layered during early levels."
+        },
+        {
+          "key": "sawtoothAmplitude",
+          "label": "Tension Sawtooth Amplitude",
+          "unit": "%",
+          "min": 0,
+          "max": 40,
+          "step": 2,
+          "defaultValue": 18,
+          "description": "Relief-and-peak oscillation around the main difficulty curve."
+        },
+        {
+          "key": "skillVariance",
+          "label": "Player Skill Spread",
+          "unit": "σ",
+          "min": 0.1,
+          "max": 1.5,
+          "step": 0.05,
+          "defaultValue": 0.45,
+          "description": "Expected variance across target age and experience cohorts."
+        }
+      ],
+      "exportableJson": true
+    },
+    {
+      "id": "spline-track-builder",
+      "priority": "P2",
+      "title": "Spline Track Builder",
+      "relatedProjectSlug": "top-of-tetris",
+      "illustrative": true,
+      "illustrativeNotice": "Illustrative spline curvature and bank-angle sandbox with invented values.",
+      "summary": "Adjust control points, banking, and apex spacing to test sightlines and flow speed along a 3D spline.",
+      "shippedWorkCaption": "[[NEEDS: two-line caption written by Karthic connecting this instrument to his spline-based track systems]]",
+      "parameters": [
+        {
+          "key": "curveTension",
+          "label": "Spline Tension",
+          "unit": "",
+          "min": 0.1,
+          "max": 1.0,
+          "step": 0.05,
+          "defaultValue": 0.5,
+          "description": "Controls corner tightness between track control nodes."
+        },
+        {
+          "key": "bankAngleDeg",
+          "label": "Max Bank Angle",
+          "unit": "deg",
+          "min": 0,
+          "max": 45,
+          "step": 1,
+          "defaultValue": 18,
+          "description": "Track roll applied through high-speed turns."
+        },
+        {
+          "key": "sightlineTargetM",
+          "label": "Minimum Sightline",
+          "unit": "m",
+          "min": 15,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 45,
+          "description": "Desired forward visibility before a sharp turn or hazard."
+        }
+      ],
+      "exportableJson": true
+    },
+    {
+      "id": "formation-intent-sandbox",
+      "priority": "P2",
+      "title": "Formation & Intent Sandbox",
+      "relatedProjectSlug": "soccer-super-striker",
+      "illustrative": true,
+      "illustrativeNotice": "Illustrative squad AI spacing and intent-line toy with invented values.",
+      "summary": "Switch team formations and tune pass-lane weights to see how AI teammates reposition and telegraph intent.",
+      "shippedWorkCaption": "[[NEEDS: two-line caption written by Karthic connecting this instrument to his AI and formation design work]]",
+      "parameters": [
+        {
+          "key": "compactness",
+          "label": "Formation Compactness",
+          "unit": "%",
+          "min": 20,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 65,
+          "description": "How tightly defenders and midfielders compress toward the ball side."
+        },
+        {
+          "key": "passRiskBias",
+          "label": "Forward Pass Risk Bias",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 45,
+          "description": "Preference for vertical line-breaking passes over safe lateral resets."
+        },
+        {
+          "key": "pressTriggerRange",
+          "label": "Press Trigger Distance",
+          "unit": "m",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "defaultValue": 11,
+          "description": "Radius within which nearest AI defender commits to pressing the ball carrier."
+        }
+      ],
+      "exportableJson": true
+    }
+  ]
+}

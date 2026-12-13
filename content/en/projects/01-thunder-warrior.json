@@ -1,0 +1,137 @@
+{
+  "slug": "thunder-warrior",
+  "order": 1,
+  "title": "Thunder Warrior",
+  "track": "Client",
+  "shortSummary": "Third-person roguelike with throwing-based combat, procedural power-ups, and multi-phase boss encounters.",
+  "disciplines": [
+    "Level Design",
+    "Combat Design",
+    "System Design",
+    "Economy Design",
+    "Narrative Design"
+  ],
+  "tagFixesApplied": [
+    "Removed duplicate 'System Design' tag present on old Framer site."
+  ],
+  "toy": {
+    "id": "thunder-warrior-toy",
+    "title": "Ricochet Throw & Power-Up Roulette (Illustrative)",
+    "concept": "Flick to throw a projectile that ricochets and chains between enemy silhouettes. A power-up roulette deals three random cards, and a boss bar switches phase with a visible rule change.",
+    "illustrative": true,
+    "controlsHint": "Drag/flick to throw · Click a power-up card to apply · Watch boss phase shift.",
+    "designNote": "[[NEEDS: real sentence from Karthic]]"
+  },
+  "mediaSlots": [
+    {
+      "id": "tw-hero",
+      "kind": "video",
+      "src": "[[NEEDS: publicly cleared Thunder Warrior gameplay video or screenshots from Karthic / Behance 238806049]]",
+      "alt": "Thunder Warrior gameplay capture",
+      "xrayMode": "Final"
+    },
+    {
+      "id": "tw-blockout",
+      "kind": "image",
+      "src": "[[NEEDS: Thunder Warrior arena blockout or level layout image if shareable]]",
+      "alt": "Thunder Warrior level blockout",
+      "xrayMode": "Blockout"
+    }
+  ],
+  "modules": {
+    "snapshot": {
+      "role": "[[NEEDS: Karthic's exact role and owned deliverables on Thunder Warrior]]",
+      "teamSize": "[[NEEDS: team size for Thunder Warrior]]",
+      "duration": "[[NEEDS: production duration for Thunder Warrior]]",
+      "engine": "[[NEEDS: confirm engine (Terra custom 3D engine or Unity) for Thunder Warrior]]",
+      "platforms": ["Android", "iOS"],
+      "status": "Shipped (Client)",
+      "releaseDate": "[[NEEDS: release date or ship window for Thunder Warrior]]",
+      "links": [
+        {
+          "label": "Behance Case Study",
+          "url": "https://www.behance.net/gallery/238806049",
+          "actionType": "[[NEEDS: confirm Play/Watch/Read]]",
+          "platform": "Behance",
+          "needsConfirmation": true
+        }
+      ]
+    },
+    "problem": "[[NEEDS: 1–2 sentence design problem statement for Thunder Warrior]]",
+    "pillars": "[[NEEDS: up to 3 design pillars for Thunder Warrior]]",
+    "coreLoop": {
+      "summary": "Throw-based combat feeds procedural power-up selection, scaling the player toward multi-phase boss encounters.",
+      "diagramType": "animated-drawn",
+      "nodes": [
+        "Throwing Combat",
+        "Defeat Wave",
+        "Procedural Power-Up Choice",
+        "Multi-Phase Boss"
+      ],
+      "edges": [
+        { "from": "Throwing Combat", "to": "Defeat Wave" },
+        { "from": "Defeat Wave", "to": "Procedural Power-Up Choice" },
+        { "from": "Procedural Power-Up Choice", "to": "Multi-Phase Boss" },
+        { "from": "Multi-Phase Boss", "to": "Throwing Combat", "label": "Next run" }
+      ]
+    },
+    "systems": [
+      {
+        "name": "Throwing-Based Combat",
+        "summary": "Core third-person projectile throwing combat.",
+        "details": "[[NEEDS: public-safe design breakdown of throwing combat]]"
+      },
+      {
+        "name": "Procedural Power-Ups",
+        "summary": "Run-based upgrade selection shaping build variety.",
+        "details": "[[NEEDS: public-safe design breakdown of procedural power-up system]]"
+      },
+      {
+        "name": "Multi-Phase Boss Encounters",
+        "summary": "Boss encounters structured across distinct phases.",
+        "details": "[[NEEDS: public-safe design breakdown of multi-phase boss design]]"
+      }
+    ],
+    "levels": {
+      "summary": "[[NEEDS: level progression & encounter layout notes for Thunder Warrior]]",
+      "supportsXray": true,
+      "xrayModes": ["Final", "Blockout", "Systems", "Numbers"],
+      "blockoutMedia": [],
+      "finalMedia": []
+    },
+    "numbers": {
+      "approved": false,
+      "illustrativeOnly": true,
+      "note": "Client IP protection: proprietary tuning values are omitted. Any interactive toy values are strictly illustrative.",
+      "tables": []
+    },
+    "iterationLog": [
+      {
+        "stage": "Playtest & Tuning",
+        "observation": "[[NEEDS: what playtesters did in Thunder Warrior]]",
+        "change": "[[NEEDS: what Karthic changed in response]]"
+      }
+    ],
+    "outcome": {
+      "outcome": "[[NEEDS: public-safe outcome or player reception for Thunder Warrior]]",
+      "whatIdChange": "[[NEEDS: what Karthic would change now on Thunder Warrior]]"
+    },
+    "creditsAndLinks": {
+      "credits": [
+        {
+          "name": "Karthic Chandran",
+          "role": "[[NEEDS: Karthic's exact credited role on Thunder Warrior]]"
+        }
+      ],
+      "links": [
+        {
+          "label": "Behance Case Study (238806049)",
+          "url": "https://www.behance.net/gallery/238806049",
+          "actionType": "[[NEEDS: confirm Play/Watch/Read]]",
+          "platform": "Behance",
+          "needsConfirmation": true
+        }
+      ]
+    }
+  }
+}

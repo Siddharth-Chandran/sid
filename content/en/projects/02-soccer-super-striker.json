@@ -1,0 +1,133 @@
+{
+  "slug": "soccer-super-striker",
+  "order": 2,
+  "title": "Soccer Super Striker",
+  "titleNote": "[[NEEDS: confirm official spelling — old site heading says 'Soccer Super Strike' while URL/body say 'Soccer Super Striker']]",
+  "track": "Client",
+  "shortSummary": "Casual football: pass, shoot, and outplay smart AI teammates and opponents with dynamic formations and star-based challenges.",
+  "disciplines": [
+    "Level Design",
+    "AI Design",
+    "System Design",
+    "Narrative Design"
+  ],
+  "tagFixesApplied": [
+    "Fixed 'Ai Design' typo to 'AI Design'."
+  ],
+  "toy": {
+    "id": "soccer-super-striker-toy",
+    "title": "Formation & AI Intent Sandbox (Illustrative)",
+    "concept": "A GPU-instanced squad that re-forms between formations on click, with pass lines and AI intent arrows drawn live.",
+    "illustrative": true,
+    "controlsHint": "Click to switch formations · Hover/drag ball carrier to inspect pass lanes & AI intent arrows.",
+    "designNote": "[[NEEDS: real sentence from Karthic]]"
+  },
+  "mediaSlots": [
+    {
+      "id": "sss-hero",
+      "kind": "video",
+      "src": "[[NEEDS: publicly cleared Soccer Super Striker gameplay video or screenshots from Karthic / Behance 238110815]]",
+      "alt": "Soccer Super Striker gameplay capture",
+      "xrayMode": "Final"
+    },
+    {
+      "id": "sss-blockout",
+      "kind": "image",
+      "src": "[[NEEDS: pitch layout or formation diagram image if shareable]]",
+      "alt": "Soccer Super Striker formation diagram",
+      "xrayMode": "Blockout"
+    }
+  ],
+  "modules": {
+    "snapshot": {
+      "role": "[[NEEDS: Karthic's exact role and owned deliverables on Soccer Super Striker]]",
+      "teamSize": "[[NEEDS: team size for Soccer Super Striker]]",
+      "duration": "[[NEEDS: production duration for Soccer Super Striker]]",
+      "engine": "[[NEEDS: confirm engine (Terra custom 3D engine or Unity) for Soccer Super Striker]]",
+      "platforms": ["Android", "iOS"],
+      "status": "Shipped (Client)",
+      "releaseDate": "[[NEEDS: release date or ship window for Soccer Super Striker]]",
+      "links": [
+        {
+          "label": "Behance Case Study",
+          "url": "https://www.behance.net/gallery/238110815",
+          "actionType": "[[NEEDS: confirm Play/Watch/Read]]",
+          "platform": "Behance",
+          "needsConfirmation": true
+        }
+      ]
+    },
+    "problem": "[[NEEDS: 1–2 sentence design problem statement for Soccer Super Striker]]",
+    "pillars": "[[NEEDS: up to 3 design pillars for Soccer Super Striker]]",
+    "coreLoop": {
+      "summary": "Read dynamic formations, pass through open lanes, shoot past AI defenders, and clear star-based challenges.",
+      "diagramType": "animated-drawn",
+      "nodes": [
+        "Read Formation",
+        "Pass & Move",
+        "Shot Opportunity",
+        "Star Challenge Rating"
+      ],
+      "edges": [
+        { "from": "Read Formation", "to": "Pass & Move" },
+        { "from": "Pass & Move", "to": "Shot Opportunity" },
+        { "from": "Shot Opportunity", "to": "Star Challenge Rating" },
+        { "from": "Star Challenge Rating", "to": "Read Formation", "label": "Next challenge" }
+      ]
+    },
+    "systems": [
+      {
+        "name": "Dynamic Formations & AI Teammates/Opponents",
+        "summary": "Smart AI teammates and opponents adapting across formations.",
+        "instrumentId": "formation-intent-sandbox",
+        "details": "[[NEEDS: public-safe breakdown of AI behaviour and formation switching]]"
+      },
+      {
+        "name": "Star-Based Challenges",
+        "summary": "Level progression structured around star-based match challenges.",
+        "details": "[[NEEDS: public-safe breakdown of star-based challenge structure]]"
+      }
+    ],
+    "levels": {
+      "summary": "[[NEEDS: challenge progression notes for Soccer Super Striker]]",
+      "supportsXray": true,
+      "xrayModes": ["Final", "Blockout", "Systems", "Numbers"],
+      "blockoutMedia": [],
+      "finalMedia": []
+    },
+    "numbers": {
+      "approved": false,
+      "illustrativeOnly": true,
+      "note": "Client IP protection: proprietary tuning values are omitted. Any interactive toy values are strictly illustrative.",
+      "tables": []
+    },
+    "iterationLog": [
+      {
+        "stage": "Playtest & Tuning",
+        "observation": "[[NEEDS: what playtesters did in Soccer Super Striker]]",
+        "change": "[[NEEDS: what Karthic changed in response]]"
+      }
+    ],
+    "outcome": {
+      "outcome": "[[NEEDS: public-safe outcome or reception for Soccer Super Striker]]",
+      "whatIdChange": "[[NEEDS: what Karthic would change now on Soccer Super Striker]]"
+    },
+    "creditsAndLinks": {
+      "credits": [
+        {
+          "name": "Karthic Chandran",
+          "role": "[[NEEDS: Karthic's exact credited role on Soccer Super Striker]]"
+        }
+      ],
+      "links": [
+        {
+          "label": "Behance Case Study (238110815)",
+          "url": "https://www.behance.net/gallery/238110815",
+          "actionType": "[[NEEDS: confirm Play/Watch/Read]]",
+          "platform": "Behance",
+          "needsConfirmation": true
+        }
+      ]
+    }
+  }
+}

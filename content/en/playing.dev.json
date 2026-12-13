@@ -1,0 +1,64 @@
+{
+  "locale": "en",
+  "__devOnly": true,
+  "devNotice": "DEV ONLY FIXTURE — NEVER SHIP IN PRODUCTION. Used solely to test /playing layout, genre radar proportions, and card density before Karthic provides real games.",
+  "isEmptyProductionState": false,
+  "emptyStateCopy": {
+    "heading": "DEV ONLY — Layout Fixture Active",
+    "body": "Placeholder entries for local UI layout testing only.",
+    "gapMarker": "[[NEEDS: replace playing.json with real data from Karthic before launch]]"
+  },
+  "nowPlayingMax": 3,
+  "nowPlaying": [
+    {
+      "title": "[DEV ONLY] Sample Slot 1",
+      "platform": "PC",
+      "statusNote": "Layout test entry",
+      "hoursOrProgress": "DEV"
+    },
+    {
+      "title": "[DEV ONLY] Sample Slot 2",
+      "platform": "Handheld",
+      "statusNote": "Layout test entry",
+      "hoursOrProgress": "DEV"
+    }
+  ],
+  "hallOfFameMax": 10,
+  "hallOfFame": [
+    {
+      "title": "[DEV ONLY] Hall of Fame Slot 1",
+      "platform": "PC",
+      "statusNote": "Layout test entry"
+    },
+    {
+      "title": "[DEV ONLY] Hall of Fame Slot 2",
+      "platform": "Console",
+      "statusNote": "Layout test entry"
+    },
+    {
+      "title": "[DEV ONLY] Hall of Fame Slot 3",
+      "platform": "Mobile",
+      "statusNote": "Layout test entry"
+    }
+  ],
+  "genreRadar": [
+    { "genre": "Roguelike", "score": 80 },
+    { "genre": "Puzzle", "score": 85 },
+    { "genre": "Platformer", "score": 75 },
+    { "genre": "Racing", "score": 70 },
+    { "genre": "Sports", "score": 65 }
+  ],
+  "designLessonsIStole": [
+    {
+      "game": "[DEV ONLY] Reference Game A",
+      "lesson": "Placeholder lesson string for layout width testing."
+    }
+  ],
+  "controllerPreference": "[DEV ONLY] Placeholder controller preference",
+  "gamingTimeline": [
+    {
+      "era": "DEV ONLY",
+      "note": "Placeholder timeline milestone for vertical rhythm testing."
+    }
+  ]
+}

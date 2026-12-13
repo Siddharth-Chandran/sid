@@ -1,0 +1,120 @@
+{
+  "slug": "press-start-to-play",
+  "order": 6,
+  "title": "Press Start to Play",
+  "track": "Jam",
+  "award": "3rd prize, BYOG 2022 (IGDC)",
+  "shortSummary": "Built in a 48-hour jam. Opens with a quote of what you obviously should do, then twists it into comedy.",
+  "disciplines": [
+    "Level Design",
+    "System Design",
+    "Gameplay Design"
+  ],
+  "tagFixesApplied": [],
+  "toy": {
+    "id": "press-start-to-play-toy",
+    "title": "Title Screen Subversion Homage",
+    "concept": "The portfolio's own title screen pays homage to Press Start to Play: obey the obvious instruction and the interface subverts it.",
+    "illustrative": false,
+    "controlsHint": "Press Start / follow the prompt on screen.",
+    "designNote": "[[NEEDS: real sentence from Karthic]]",
+    "unconfirmedRules": [
+      "[[NEEDS: the real comedic twist from Press Start to Play so the title-screen homage is faithful]]"
+    ]
+  },
+  "mediaSlots": [
+    {
+      "id": "pstp-hero",
+      "kind": "video",
+      "src": "[[NEEDS: Press Start to Play gameplay video or screenshots from Behance 158962211]]",
+      "alt": "Press Start to Play gameplay capture",
+      "xrayMode": "Final"
+    }
+  ],
+  "modules": {
+    "snapshot": {
+      "role": "[[NEEDS: Karthic's exact role on Press Start to Play]]",
+      "teamSize": "[[NEEDS: team size for Press Start to Play]]",
+      "duration": "48 hours",
+      "engine": "[[NEEDS: engine used for Press Start to Play]]",
+      "platforms": ["[[NEEDS: playable build platforms for Press Start to Play]]"],
+      "status": "Jam Build — 3rd prize, BYOG 2022 (IGDC)",
+      "releaseDate": "2022",
+      "links": [
+        {
+          "label": "Behance Case Study",
+          "url": "https://www.behance.net/gallery/158962211",
+          "actionType": "[[NEEDS: confirm Play/Watch/Read]]",
+          "platform": "Behance",
+          "needsConfirmation": true
+        }
+      ]
+    },
+    "problem": "[[NEEDS: 1–2 sentence design problem statement for Press Start to Play]]",
+    "pillars": "[[NEEDS: up to 3 design pillars for Press Start to Play]]",
+    "coreLoop": {
+      "summary": "Present an obvious instruction quote, invite the player to obey it, and subvert the expectation into comedy.",
+      "diagramType": "animated-drawn",
+      "nodes": [
+        "Obvious Prompt",
+        "Player Obeys",
+        "Comedic Twist",
+        "Reframe Rule"
+      ],
+      "edges": [
+        { "from": "Obvious Prompt", "to": "Player Obeys" },
+        { "from": "Player Obeys", "to": "Comedic Twist" },
+        { "from": "Comedic Twist", "to": "Reframe Rule" },
+        { "from": "Reframe Rule", "to": "Obvious Prompt", "label": "Next gag" }
+      ]
+    },
+    "systems": [
+      {
+        "name": "Instruction Subversion",
+        "summary": "Using expected UI and game-opening conventions as the setup for comedic twists.",
+        "details": "[[NEEDS: exact twist details from Karthic for Press Start to Play]]"
+      }
+    ],
+    "levels": {
+      "summary": "[[NEEDS: level and sequence breakdown for Press Start to Play]]",
+      "supportsXray": true,
+      "xrayModes": ["Final", "Blockout", "Systems", "Numbers"],
+      "blockoutMedia": [],
+      "finalMedia": []
+    },
+    "numbers": {
+      "approved": false,
+      "illustrativeOnly": false,
+      "note": "[[NEEDS: approved design metrics or pacing notes for Press Start to Play, if any]]",
+      "tables": []
+    },
+    "iterationLog": [
+      {
+        "stage": "48-Hour Jam Playtest",
+        "observation": "[[NEEDS: what playtesters did in Press Start to Play]]",
+        "change": "[[NEEDS: what Karthic changed in response]]"
+      }
+    ],
+    "outcome": {
+      "outcome": "Won 3rd prize at BYOG 2022 game jam by IGDC.",
+      "whatIdChange": "[[NEEDS: what Karthic would change now on Press Start to Play]]"
+    },
+    "creditsAndLinks": {
+      "credits": [
+        {
+          "name": "Karthic Chandran",
+          "role": "[[NEEDS: confirm full credits and teammates for Press Start to Play]]"
+        }
+      ],
+      "links": [
+        {
+          "label": "Behance Case Study (158962211)",
+          "url": "https://www.behance.net/gallery/158962211",
+          "actionType": "[[NEEDS: confirm Play/Watch/Read]]",
+          "platform": "Behance",
+          "needsConfirmation": true
+        }
+      ]
+    }
+  }
+}

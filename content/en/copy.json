@@ -1,0 +1,173 @@
+{
+  "locale": "en",
+  "draftApprovalStatus": "[[NEEDS: Karthic approval of all draft UI copy and playtest voice lines]]",
+  "meta": {
+    "siteTitle": "Karthic Chandran — Game Designer Portfolio",
+    "siteDescription": "Portfolio of Karthic Chandran, Game Designer in Bangalore. Systems, levels, economies, and 10+ 3D games shipped.",
+    "noscriptNotice": "JavaScript is disabled. Open Recruiter mode (?mode=fast) for the complete HTML portfolio, case studies, and résumé."
+  },
+  "boot": {
+    "lines": [
+      "Calibrating the grid…",
+      "Placing the player capsule.",
+      "Tip: this loader is also a level."
+    ],
+    "graphicsLabel": "Graphics",
+    "graphicsOptions": ["Auto", "High", "Medium", "Low", "Off"],
+    "calmModeLabel": "Calm mode",
+    "calmModeDescription": "No flashes, minimal motion, quiet transitions.",
+    "recruiterModeLabel": "Recruiter mode",
+    "recruiterModeDescription": "Skip 3D and intros. Instant HTML case studies, résumé, and contact.",
+    "photosensitivityNote": "Interactive 3D scenes contain subtle camera movement and shader reveals. Toggle Calm mode or Recruiter mode at any time."
+  },
+  "titleScreen": {
+    "pressStart": "PRESS START",
+    "subtitle": "Game designer. Systems, levels, economies. 10+ 3D games shipped.",
+    "skipToPortfolio": "Skip to portfolio",
+    "inputPromptKeyboardMouse": "Press any key or click to begin",
+    "inputPromptTouch": "Tap anywhere to begin",
+    "inputPromptGamepad": "Press any button to begin"
+  },
+  "overworld": {
+    "hint": "Walk. Everything gray is unfinished. Everything you touch gets a texture pass.",
+    "fastTravelHint": "Fast travel: press / or Tab",
+    "parallelDomListHeading": "All 8 Worlds (Accessible Index)",
+    "illustrativeBadge": "Illustrative",
+    "openCaseStudyCta": "Open case study",
+    "designNoteLabel": "Design note"
+  },
+  "pauseMenu": {
+    "title": "Pause",
+    "resumeLabel": "Resume playtest",
+    "tabs": [
+      {
+        "id": "graphics",
+        "label": "Graphics",
+        "description": "Quality tier (Auto / Ultra / High / Medium / Low / Off) and resolution scale."
+      },
+      {
+        "id": "sound",
+        "label": "Sound",
+        "description": "Opt-in Web Audio master volume, world ambience, and captions."
+      },
+      {
+        "id": "motion",
+        "label": "Motion",
+        "description": "Reduced motion, Calm mode, and screen-shake toggle."
+      },
+      {
+        "id": "controls",
+        "label": "Controls",
+        "description": "Keyboard, mouse, touch, and gamepad bindings."
+      },
+      {
+        "id": "access",
+        "label": "Access",
+        "description": "Recruiter mode, high-contrast light theme, and Readable font mode."
+      },
+      {
+        "id": "fast-travel",
+        "label": "Fast travel",
+        "description": "Jump directly to any project world, Systems Lab, Save File, or Contact."
+      },
+      {
+        "id": "resume",
+        "label": "Résumé",
+        "description": "View HTML résumé or download the local PDF."
+      }
+    ]
+  },
+  "recruiterMode": {
+    "bannerLabel": "Recruiter mode (?mode=fast) — No WebGL, instant load",
+    "exitLabel": "Enter 3D playtest",
+    "headline": "Karthic Chandran — Game Designer",
+    "summary": "Bangalore. Systems, levels, and economies across 10+ shipped 3D mobile games (Terrabyte Technologies / Playshifu) plus M.Des Digital Game Design (NID Bengaluru) and B.Tech Production Engineering (NIT Calicut).",
+    "topProjectsHeading": "Selected Case Studies",
+    "downloadResumeLabel": "Download Résumé (PDF)",
+    "contactCtaLabel": "Contact Karthic"
+  },
+  "caseStudyHeadings": {
+    "snapshot": "Snapshot",
+    "problem": "The problem",
+    "pillars": "Pillars",
+    "coreLoop": "Core loop",
+    "systems": "Systems",
+    "levels": "Levels",
+    "numbers": "Numbers",
+    "iterationLog": "Iteration log",
+    "outcome": "Outcome and what I'd change",
+    "creditsAndLinks": "Credits and links",
+    "ownedHeading": "What I owned",
+    "testersDidHeading": "What testers did",
+    "changedHeading": "What I changed",
+    "changeNowHeading": "What I'd change now.",
+    "xrayModes": {
+      "Final": "Final",
+      "Blockout": "Blockout",
+      "Systems": "Systems",
+      "Numbers": "Numbers"
+    }
+  },
+  "contact": {
+    "heading": "Continue?",
+    "continueCountdownLine": "Continue? 9… 8… The timer is decorative. Write to me anyway.",
+    "promptCopy": "Let's get in touch. Feel free to both ask questions and send business inquiries.",
+    "formLabels": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "submit": "Send message"
+    },
+    "copyEmailLabel": "Copy email",
+    "emailCopiedFeedback": "Copied karthicchandran33@gmail.com"
+  },
+  "notFound": {
+    "code": "404",
+    "heading": "Level not found. Checkpoint restored.",
+    "body": "The coordinates you requested aren't in this build. Warp back to the overworld or pick a level from the index.",
+    "backToOverworld": "Return to overworld",
+    "openLevelSelect": "Open Level Select (/work)"
+  },
+  "footer": {
+    "line": "Designed and tuned by Karthic. Playtested by you.",
+    "privacyNote": "Session telemetry and Playtest Report stay strictly in your browser."
+  },
+  "playtestReport": {
+    "title": "Playtest Report",
+    "subtitle": "Local session summary — stored only in your browser.",
+    "localOnlyNotice": "Nothing here leaves your device. Export an image if you want to share your run.",
+    "shareImageCta": "Save report card",
+    "archetypes": [
+      {
+        "id": "mapper",
+        "name": "Mapper",
+        "summary": "Explored the blockout perimeter and painted most of the overworld grid.",
+        "criteriaNote": "High area coverage and world texture reveals."
+      },
+      {
+        "id": "tinkerer",
+        "name": "Tinkerer",
+        "summary": "Spent time poking toys, toggling Design X-ray, and tuning Systems Lab sliders.",
+        "criteriaNote": "High toy and Lab instrument interactions."
+      },
+      {
+        "id": "speedrunner",
+        "name": "Speedrunner",
+        "summary": "Used Fast Travel or Recruiter mode to reach résumé and top case studies fast.",
+        "criteriaNote": "Low time-to-key-routes or fast-travel usage."
+      },
+      {
+        "id": "completionist",
+        "name": "Completionist",
+        "summary": "Tracked down hidden achievements, Design notes, and edge cases.",
+        "criteriaNote": "High achievement count across worlds."
+      },
+      {
+        "id": "reader",
+        "name": "Reader",
+        "summary": "Read through case study write-ups, iteration logs, and Save File details.",
+        "criteriaNote": "High dwell time on case study and Save File text."
+      }
+    ]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "slug": "top-of-tetris",
+  "order": 7,
+  "title": "Top of Tetris",
+  "track": "Jam",
+  "award": "BYOG 2025",
+  "shortSummary": "Puzzle adventure: run and jump through the caves of Tetris Land.",
+  "disciplines": [
+    "Level Design",
+    "Puzzle Design",
+    "Narrative Design",
+    "Core Gameplay"
+  ],
+  "tagFixesApplied": [],
+  "toy": {
+    "id": "top-of-tetris-toy",
+    "title": "Falling-Tetromino Cave Bridge",
+    "concept": "An instanced physics falling-tetromino cave. Rotate pieces to bridge a gap for a tiny runner.",
+    "illustrative": false,
+    "controlsHint": "Rotate & place falling tetrominoes · Run and jump across the bridged gap.",
+    "designNote": "[[NEEDS: real sentence from Karthic]]"
+  },
+  "mediaSlots": [
+    {
+      "id": "tot-hero",
+      "kind": "video",
+      "src": "[[NEEDS: Top of Tetris gameplay video or screenshots from Karthic / sangeeth.itch.io/byog-2025]]",
+      "alt": "Top of Tetris gameplay capture",
+      "xrayMode": "Final"
+    }
+  ],
+  "modules": {
+    "snapshot": {
+      "role": "[[NEEDS: Karthic's exact role on Top of Tetris]]",
+      "teamSize": "[[NEEDS: team size for Top of Tetris]]",
+      "duration": "[[NEEDS: jam duration for BYOG 2025 Top of Tetris]]",
+      "engine": "[[NEEDS: engine used for Top of Tetris]]",
+      "platforms": ["itch.io"],
+      "status": "Jam Build (BYOG 2025)",
+      "releaseDate": "2025",
+      "links": [
+        {
+          "label": "BYOG 2025 Build (sangeeth.itch.io)",
+          "url": "https://sangeeth.itch.io/byog-2025",
+          "actionType": "[[NEEDS: confirm Play/Watch/Read]]",
+          "platform": "itch.io",
+          "ownershipNote": "Hosted on teammate's itch.io page (sangeeth.itch.io/byog-2025). Confirm teammate credit and Karthic's exact role.",
+          "needsConfirmation": true
+        }
+      ]
+    },
+    "problem": "[[NEEDS: 1–2 sentence design problem statement for Top of Tetris]]",
+    "pillars": "[[NEEDS: up to 3 design pillars for Top of Tetris]]",
+    "coreLoop": {
+      "summary": "Navigate the caves of Tetris Land by running, jumping, and solving spatial puzzles.",
+      "diagramType": "animated-drawn",
+      "nodes": [
+        "Explore Cave",
+        "Read Puzzle Gap",
+        "Run & Jump",
+        "Reach Higher Cavern"
+      ],
+      "edges": [
+        { "from": "Explore Cave", "to": "Read Puzzle Gap" },
+        { "from": "Read Puzzle Gap", "to": "Run & Jump" },
+        { "from": "Run & Jump", "to": "Reach Higher Cavern" },
+        { "from": "Reach Higher Cavern", "to": "Explore Cave", "label": "Next chamber" }
+      ]
+    },
+    "systems": [
+      {
+        "name": "Tetris-Cave Puzzle Platforming",
+        "summary": "Combining cave traversal with puzzle adventure mechanics.",
+        "instrumentId": "spline-track-builder",
+        "details": "[[NEEDS: Karthic's exact systems and level ownership on Top of Tetris]]"
+      }
+    ],
+    "levels": {
+      "summary": "[[NEEDS: cave level progression notes for Top of Tetris]]",
+      "supportsXray": true,
+      "xrayModes": ["Final", "Blockout", "Systems", "Numbers"],
+      "blockoutMedia": [],
+      "finalMedia": []
+    },
+    "numbers": {
+      "approved": false,
+      "illustrativeOnly": false,
+      "note": "[[NEEDS: approved tuning values for Top of Tetris, if any]]",
+      "tables": []
+    },
+    "iterationLog": [
+      {
+        "stage": "BYOG 2025 Jam Playtest",
+        "observation": "[[NEEDS: what playtesters did in Top of Tetris]]",
+        "change": "[[NEEDS: what Karthic changed in response]]"
+      }
+    ],
+    "outcome": {
+      "outcome": "[[NEEDS: BYOG 2025 outcome or reception for Top of Tetris]]",
+      "whatIdChange": "[[NEEDS: what Karthic would change now on Top of Tetris]]"
+    },
+    "creditsAndLinks": {
+      "credits": [
+        {
+          "name": "Karthic Chandran",
+          "role": "[[NEEDS: Karthic's exact role on Top of Tetris]]"
+        },
+        {
+          "name": "Sangeeth (itch.io host)",
+          "role": "[[NEEDS: confirm teammate credit and full team roster for Top of Tetris]]"
+        }
+      ],
+      "links": [
+        {
+          "label": "sangeeth.itch.io/byog-2025",
+          "url": "https://sangeeth.itch.io/byog-2025",
+          "actionType": "[[NEEDS: confirm Play/Watch/Read]]",
+          "platform": "itch.io",
+          "ownershipNote": "Hosted on teammate's itch.io page; confirm credit.",
+          "needsConfirmation": true
+        }
+      ]
+    }
+  }
+}

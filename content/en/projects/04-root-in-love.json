@@ -1,0 +1,213 @@
+{
+  "slug": "root-in-love",
+  "order": 4,
+  "title": "Root In Love",
+  "track": "Jam",
+  "shortSummary": "2D point-and-click: grow a root to connect with dying plants while managing water and collecting nutrients to level up.",
+  "disciplines": [
+    "Core Gameplay",
+    "Balancing",
+    "System Design",
+    "Gameplay Design"
+  ],
+  "tagFixesApplied": [],
+  "toy": {
+    "id": "root-in-love-toy",
+    "title": "Root Growth & Water Economy Toy",
+    "concept": "A GPU-grown root follows the cursor. Water drains as you grow, nutrient orbs refill capacity, and connected plants bloom beside a live economy curve.",
+    "illustrative": false,
+    "controlsHint": "Move cursor / drag to steer root growth · Collect nutrient orbs · Connect to dying plants before water runs out.",
+    "designNote": "[[NEEDS: real sentence from Karthic]]"
+  },
+  "mediaSlots": [
+    {
+      "id": "ril-youtube",
+      "kind": "youtube",
+      "src": "https://www.youtube.com/watch?v=fnwV7gF-YgM",
+      "youtubeId": "fnwV7gF-YgM",
+      "alt": "Root In Love gameplay video",
+      "caption": "YouTube gameplay video from Karthic's old portfolio (/rootinlove)."
+    },
+    {
+      "id": "ril-media-01",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 1 of 16 from Karthic's Root In Love page (never hotlink Framer CDN)]]",
+      "alt": "Root In Love screenshot or GIF 1"
+    },
+    {
+      "id": "ril-media-02",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 2 of 16 from Karthic's Root In Love page]]",
+      "alt": "Root In Love screenshot or GIF 2"
+    },
+    {
+      "id": "ril-media-03",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 3 of 16 from Karthic's Root In Love page]]",
+      "alt": "Root In Love screenshot or GIF 3"
+    },
+    {
+      "id": "ril-media-04",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 4 of 16 from Karthic's Root In Love page]]",
+      "alt": "Root In Love screenshot or GIF 4"
+    },
+    {
+      "id": "ril-media-05",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 5 of 16 from Karthic's Root In Love page]]",
+      "alt": "Root In Love screenshot or GIF 5"
+    },
+    {
+      "id": "ril-media-06",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 6 of 16 from Karthic's Root In Love page]]",
+      "alt": "Root In Love screenshot or GIF 6"
+    },
+    {
+      "id": "ril-media-07",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 7 of 16 from Karthic's Root In Love page]]",
+      "alt": "Root In Love screenshot or GIF 7"
+    },
+    {
+      "id": "ril-media-08",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 8 of 16 from Karthic's Root In Love page]]",
+      "alt": "Root In Love screenshot or GIF 8"
+    },
+    {
+      "id": "ril-media-09",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 9 of 16 from Karthic's Root In Love page]]",
+      "alt": "Root In Love screenshot or GIF 9"
+    },
+    {
+      "id": "ril-media-10",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 10 of 16 from Karthic's Root In Love page]]",
+      "alt": "Root In Love screenshot or GIF 10"
+    },
+    {
+      "id": "ril-media-11",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 11 of 16 from Karthic's Root In Love page]]",
+      "alt": "Root In Love screenshot or GIF 11"
+    },
+    {
+      "id": "ril-media-12",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 12 of 16 from Karthic's Root In Love page]]",
+      "alt": "Root In Love screenshot or GIF 12"
+    },
+    {
+      "id": "ril-media-13",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 13 of 16 from Karthic's Root In Love page]]",
+      "alt": "Root In Love screenshot or GIF 13"
+    },
+    {
+      "id": "ril-media-14",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 14 of 16 from Karthic's Root In Love page]]",
+      "alt": "Root In Love screenshot or GIF 14"
+    },
+    {
+      "id": "ril-media-15",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 15 of 16 from Karthic's Root In Love page]]",
+      "alt": "Root In Love screenshot or GIF 15"
+    },
+    {
+      "id": "ril-media-16",
+      "kind": "image",
+      "src": "[[NEEDS: original image/GIF 16 of 16 from Karthic's Root In Love page]]",
+      "alt": "Root In Love screenshot or GIF 16"
+    }
+  ],
+  "modules": {
+    "snapshot": {
+      "role": "[[NEEDS: Karthic's exact role on Root In Love]]",
+      "teamSize": "[[NEEDS: team size for Root In Love]]",
+      "duration": "[[NEEDS: jam duration for Root In Love]]",
+      "engine": "[[NEEDS: engine used for Root In Love]]",
+      "platforms": ["[[NEEDS: playable build platforms for Root In Love]]"],
+      "status": "Jam Build",
+      "releaseDate": "[[NEEDS: jam name and year for Root In Love]]",
+      "links": [
+        {
+          "label": "Gameplay Video (YouTube)",
+          "url": "https://www.youtube.com/watch?v=fnwV7gF-YgM",
+          "actionType": "Watch",
+          "platform": "YouTube"
+        }
+      ]
+    },
+    "problem": "[[NEEDS: 1–2 sentence design problem statement for Root In Love]]",
+    "pillars": "[[NEEDS: up to 3 design pillars for Root In Love]]",
+    "coreLoop": {
+      "summary": "Steer root growth with point-and-click input, manage water drain, collect nutrients to level up, and connect to dying plants.",
+      "diagramType": "animated-drawn",
+      "nodes": [
+        "Grow Root",
+        "Manage Water",
+        "Collect Nutrients",
+        "Connect Dying Plant"
+      ],
+      "edges": [
+        { "from": "Grow Root", "to": "Manage Water", "label": "Drains" },
+        { "from": "Manage Water", "to": "Collect Nutrients", "label": "Refill" },
+        { "from": "Collect Nutrients", "to": "Connect Dying Plant", "label": "Level up" },
+        { "from": "Connect Dying Plant", "to": "Grow Root", "label": "Next plant" }
+      ]
+    },
+    "systems": [
+      {
+        "name": "Water & Nutrient Economy",
+        "summary": "Resource tension between root extension cost and nutrient collection.",
+        "instrumentId": "economy-faucet-sink",
+        "details": "[[NEEDS: exact water drain, nutrient refill, and level-up numbers for Root In Love]]"
+      }
+    ],
+    "levels": {
+      "summary": "[[NEEDS: level layout and plant placement notes for Root In Love]]",
+      "supportsXray": true,
+      "xrayModes": ["Final", "Blockout", "Systems", "Numbers"],
+      "blockoutMedia": [],
+      "finalMedia": []
+    },
+    "numbers": {
+      "approved": false,
+      "illustrativeOnly": false,
+      "note": "[[NEEDS: approved balancing numbers for Root In Love]]",
+      "tables": []
+    },
+    "iterationLog": [
+      {
+        "stage": "Jam Playtest",
+        "observation": "[[NEEDS: what playtesters did in Root In Love]]",
+        "change": "[[NEEDS: what Karthic changed in response]]"
+      }
+    ],
+    "outcome": {
+      "outcome": "[[NEEDS: jam outcome or reception for Root In Love]]",
+      "whatIdChange": "[[NEEDS: what Karthic would change now on Root In Love]]"
+    },
+    "creditsAndLinks": {
+      "credits": [
+        {
+          "name": "Karthic Chandran",
+          "role": "[[NEEDS: confirm full credits and teammates for Root In Love]]"
+        }
+      ],
+      "links": [
+        {
+          "label": "Gameplay Video (YouTube fnwV7gF-YgM)",
+          "url": "https://www.youtube.com/watch?v=fnwV7gF-YgM",
+          "actionType": "Watch",
+          "platform": "YouTube"
+        }
+      ]
+    }
+  }
+}

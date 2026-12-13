@@ -1,0 +1,122 @@
+{
+  "slug": "teli-x-pot",
+  "order": 3,
+  "title": "Teli x Pot",
+  "track": "Personal",
+  "shortSummary": "Co-op puzzle game where projectiles teleport between the players' mouths and change properties by player and level.",
+  "disciplines": [
+    "Level Design",
+    "Combat Design",
+    "Puzzle Design",
+    "Developer"
+  ],
+  "tagFixesApplied": [
+    "Fixed 'Devloper' typo to 'Developer'."
+  ],
+  "toy": {
+    "id": "teli-x-pot-toy",
+    "title": "Mouth-to-Mouth Projectile Teleport Shell",
+    "concept": "Two mouths on screen. Fire a projectile into one mouth; it exits the other and mutates properties. Supports two-player mouse + gamepad or dual gamepad.",
+    "illustrative": false,
+    "controlsHint": "Aim & fire into either mouth · Player 1: Mouse/Keys · Player 2: Gamepad or shared keys.",
+    "designNote": "[[NEEDS: real sentence from Karthic]]",
+    "unconfirmedRules": [
+      "[[NEEDS: exact projectile property mutation rules by player and level for Teli x Pot]]"
+    ]
+  },
+  "mediaSlots": [
+    {
+      "id": "txp-hero",
+      "kind": "video",
+      "src": "[[NEEDS: Teli x Pot gameplay video or screenshots from Behance 211227305]]",
+      "alt": "Teli x Pot gameplay capture",
+      "xrayMode": "Final"
+    }
+  ],
+  "modules": {
+    "snapshot": {
+      "role": "[[NEEDS: Karthic's exact role on Teli x Pot (tagged Developer + Level/Combat/Puzzle)]]",
+      "teamSize": "[[NEEDS: team size for Teli x Pot]]",
+      "duration": "[[NEEDS: development duration for Teli x Pot]]",
+      "engine": "[[NEEDS: engine used for Teli x Pot]]",
+      "platforms": ["[[NEEDS: target platforms for Teli x Pot]]"],
+      "status": "[[NEEDS: project status (prototype / released / jam) for Teli x Pot]]",
+      "releaseDate": "[[NEEDS: release or completion date for Teli x Pot]]",
+      "links": [
+        {
+          "label": "Behance Case Study",
+          "url": "https://www.behance.net/gallery/211227305",
+          "actionType": "[[NEEDS: confirm Play/Watch/Read]]",
+          "platform": "Behance",
+          "needsConfirmation": true
+        }
+      ]
+    },
+    "problem": "[[NEEDS: 1–2 sentence design problem statement for Teli x Pot]]",
+    "pillars": "[[NEEDS: up to 3 design pillars for Teli x Pot]]",
+    "coreLoop": {
+      "summary": "Player A fires a projectile into a mouth; it teleports out of Player B's mouth with altered properties to solve co-op puzzles and combat.",
+      "diagramType": "animated-drawn",
+      "nodes": [
+        "Aim & Fire",
+        "Mouth Portal Entry",
+        "Property Mutation",
+        "Co-op Target / Puzzle"
+      ],
+      "edges": [
+        { "from": "Aim & Fire", "to": "Mouth Portal Entry" },
+        { "from": "Mouth Portal Entry", "to": "Property Mutation" },
+        { "from": "Property Mutation", "to": "Co-op Target / Puzzle" },
+        { "from": "Co-op Target / Puzzle", "to": "Aim & Fire", "label": "Next angle" }
+      ]
+    },
+    "systems": [
+      {
+        "name": "Mouth-to-Mouth Projectile Teleportation",
+        "summary": "Projectiles transfer between players' mouths with player- and level-driven property changes.",
+        "details": "[[NEEDS: exact property mutation rules by player and level for Teli x Pot]]"
+      }
+    ],
+    "levels": {
+      "summary": "[[NEEDS: level progression notes for Teli x Pot]]",
+      "supportsXray": true,
+      "xrayModes": ["Final", "Blockout", "Systems", "Numbers"],
+      "blockoutMedia": [],
+      "finalMedia": []
+    },
+    "numbers": {
+      "approved": false,
+      "illustrativeOnly": false,
+      "note": "[[NEEDS: approved balancing or mutation tables for Teli x Pot, if any]]",
+      "tables": []
+    },
+    "iterationLog": [
+      {
+        "stage": "Playtest & Tuning",
+        "observation": "[[NEEDS: what playtesters did in Teli x Pot]]",
+        "change": "[[NEEDS: what Karthic changed in response]]"
+      }
+    ],
+    "outcome": {
+      "outcome": "[[NEEDS: outcome or learnings from Teli x Pot]]",
+      "whatIdChange": "[[NEEDS: what Karthic would change now on Teli x Pot]]"
+    },
+    "creditsAndLinks": {
+      "credits": [
+        {
+          "name": "Karthic Chandran",
+          "role": "[[NEEDS: confirm full credits and teammates for Teli x Pot]]"
+        }
+      ],
+      "links": [
+        {
+          "label": "Behance Case Study (211227305)",
+          "url": "https://www.behance.net/gallery/211227305",
+          "actionType": "[[NEEDS: confirm Play/Watch/Read]]",
+          "platform": "Behance",
+          "needsConfirmation": true
+        }
+      ]
+    }
+  }
+}

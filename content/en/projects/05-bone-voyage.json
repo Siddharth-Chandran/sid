@@ -1,0 +1,124 @@
+{
+  "slug": "bone-voyage",
+  "order": 5,
+  "title": "Bone Voyage",
+  "track": "Jam",
+  "shortSummary": "2.5D puzzle platformer where modifiable body parts let you explore in different ways, set in a humorous hell.",
+  "disciplines": [
+    "Level Design",
+    "Boss Design",
+    "Gameplay Design"
+  ],
+  "tagFixesApplied": [],
+  "toy": {
+    "id": "bone-voyage-toy",
+    "title": "Skeleton Part Assembler",
+    "concept": "Swap modifiable skeleton body parts so the same platforming obstacle changes meaning.",
+    "illustrative": false,
+    "controlsHint": "Select body part slot · Test obstacle traversal · Reset skeleton.",
+    "designNote": "[[NEEDS: real sentence from Karthic]]",
+    "unconfirmedRules": [
+      "[[NEEDS: real modifiable body parts and abilities from Karthic for Bone Voyage]]"
+    ]
+  },
+  "mediaSlots": [
+    {
+      "id": "bv-hero",
+      "kind": "video",
+      "src": "[[NEEDS: Bone Voyage gameplay video or screenshots from Behance 207379233]]",
+      "alt": "Bone Voyage gameplay capture",
+      "xrayMode": "Final"
+    }
+  ],
+  "modules": {
+    "snapshot": {
+      "role": "[[NEEDS: Karthic's exact role on Bone Voyage]]",
+      "teamSize": "[[NEEDS: team size for Bone Voyage]]",
+      "duration": "[[NEEDS: jam duration for Bone Voyage]]",
+      "engine": "[[NEEDS: engine used for Bone Voyage]]",
+      "platforms": ["[[NEEDS: playable build platforms for Bone Voyage]]"],
+      "status": "Jam Build",
+      "releaseDate": "[[NEEDS: jam name and year for Bone Voyage]]",
+      "links": [
+        {
+          "label": "Behance Case Study",
+          "url": "https://www.behance.net/gallery/207379233",
+          "actionType": "[[NEEDS: confirm Play/Watch/Read]]",
+          "platform": "Behance",
+          "needsConfirmation": true
+        }
+      ]
+    },
+    "problem": "[[NEEDS: 1–2 sentence design problem statement for Bone Voyage]]",
+    "pillars": "[[NEEDS: up to 3 design pillars for Bone Voyage]]",
+    "coreLoop": {
+      "summary": "Encounter a traversal or puzzle obstacle, swap modifiable body parts, and traverse or defeat bosses in a humorous hell.",
+      "diagramType": "animated-drawn",
+      "nodes": [
+        "Read Obstacle",
+        "Swap Body Parts",
+        "Test Ability",
+        "Advance / Boss"
+      ],
+      "edges": [
+        { "from": "Read Obstacle", "to": "Swap Body Parts" },
+        { "from": "Swap Body Parts", "to": "Test Ability" },
+        { "from": "Test Ability", "to": "Advance / Boss" },
+        { "from": "Advance / Boss", "to": "Read Obstacle", "label": "Next chamber" }
+      ]
+    },
+    "systems": [
+      {
+        "name": "Modifiable Body Parts",
+        "summary": "Swappable skeleton parts that alter traversal and exploration options.",
+        "details": "[[NEEDS: exact list of body parts and abilities in Bone Voyage]]"
+      },
+      {
+        "name": "Boss Encounters",
+        "summary": "Boss design integrated with body-part mechanics.",
+        "details": "[[NEEDS: boss encounter design details for Bone Voyage]]"
+      }
+    ],
+    "levels": {
+      "summary": "[[NEEDS: 2.5D puzzle platformer level notes for Bone Voyage]]",
+      "supportsXray": true,
+      "xrayModes": ["Final", "Blockout", "Systems", "Numbers"],
+      "blockoutMedia": [],
+      "finalMedia": []
+    },
+    "numbers": {
+      "approved": false,
+      "illustrativeOnly": false,
+      "note": "[[NEEDS: approved tuning values for Bone Voyage, if any]]",
+      "tables": []
+    },
+    "iterationLog": [
+      {
+        "stage": "Jam Playtest",
+        "observation": "[[NEEDS: what playtesters did in Bone Voyage]]",
+        "change": "[[NEEDS: what Karthic changed in response]]"
+      }
+    ],
+    "outcome": {
+      "outcome": "[[NEEDS: jam outcome or reception for Bone Voyage]]",
+      "whatIdChange": "[[NEEDS: what Karthic would change now on Bone Voyage]]"
+    },
+    "creditsAndLinks": {
+      "credits": [
+        {
+          "name": "Karthic Chandran",
+          "role": "[[NEEDS: confirm full credits and teammates for Bone Voyage]]"
+        }
+      ],
+      "links": [
+        {
+          "label": "Behance Case Study (207379233)",
+          "url": "https://www.behance.net/gallery/207379233",
+          "actionType": "[[NEEDS: confirm Play/Watch/Read]]",
+          "platform": "Behance",
+          "needsConfirmation": true
+        }
+      ]
+    }
+  }
+}

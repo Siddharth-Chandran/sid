@@ -1,0 +1,169 @@
+{
+  "locale": "en",
+  "totalCount": 20,
+  "hiddenCount": 7,
+  "approvalStatus": "[[NEEDS: Karthic approval of draft achievement names and descriptions]]",
+  "storageRule": "Stored strictly in browser localStorage. Announced via polite ARIA live region; never steals focus.",
+  "items": [
+    {
+      "id": "skipped-the-tutorial",
+      "title": "Skipped the tutorial",
+      "description": "Took the fast exit before the grid finished calibrating. Respect.",
+      "hidden": false,
+      "triggerHint": "Activate Skip to portfolio or Recruiter mode on first load.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "read-the-patch-notes",
+      "title": "Read the patch notes",
+      "description": "Actually read the iteration log instead of skimming the screenshots.",
+      "hidden": false,
+      "triggerHint": "Expand an Iteration log module on any case study.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "sequence-break",
+      "title": "Sequence break",
+      "description": "Used Fast Travel to jump straight to a world out of order.",
+      "hidden": false,
+      "triggerHint": "Open Fast Travel (/ or Tab) and warp to any project.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "backtracking",
+      "title": "Backtracking",
+      "description": "Returned to an earlier area with new context. Moon is Cheese approves.",
+      "hidden": false,
+      "triggerHint": "Revisit a previously textured world or trigger the Moon is Cheese key loop.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "rubber-band",
+      "title": "Rubber band",
+      "description": "Pushed the catch-up slider until the AI stopped pretending to be fair.",
+      "hidden": false,
+      "triggerHint": "Adjust Trailing AI Catch-Up Gain in the Rubber-band Racer instrument.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "third-place-first-try",
+      "title": "Third place, first try",
+      "description": "Found the BYOG 2022 bronze winner and obeyed its worst advice.",
+      "hidden": false,
+      "triggerHint": "Interact with Press Start to Play or the title-screen subversion.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "co-op-required",
+      "title": "Co-op required",
+      "description": "Fired into one mouth and watched it come out the other.",
+      "hidden": false,
+      "triggerHint": "Trigger a mouth-to-mouth projectile teleport in the Teli x Pot toy.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "missing-texture",
+      "title": "Missing texture",
+      "description": "Found the magenta corner I forgot to paint. Or did I leave it there?",
+      "hidden": true,
+      "triggerHint": "Discover the hidden missing-texture easter egg or 404 checkpoint.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "gray-box-purist",
+      "title": "Gray-box purist",
+      "description": "Switched a finished case study back to Blockout mode to inspect the bones.",
+      "hidden": false,
+      "triggerHint": "Toggle Design X-ray to Blockout on any case study.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "show-me-the-numbers",
+      "title": "Show me the numbers",
+      "description": "Opened the Systems Lab and exported a tuning preset as JSON.",
+      "hidden": false,
+      "triggerHint": "Export JSON from any Systems Lab instrument.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "texture-pass-complete",
+      "title": "Texture pass complete",
+      "description": "Painted all eight gray-box worlds in the overworld.",
+      "hidden": false,
+      "triggerHint": "Trigger the texture reveal on all 8 project worlds.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "faucet-overflow",
+      "title": "Faucet overflow",
+      "description": "Starved the root of water, then flooded the economy curve.",
+      "hidden": false,
+      "triggerHint": "Test both extremes in Root In Love or the Economy Faucet & Sink instrument.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "pause-menu-inspector",
+      "title": "Pause menu inspector",
+      "description": "Opened the pause menu before touching a single toy. Priorities.",
+      "hidden": true,
+      "triggerHint": "Open the Pause Menu (Esc or Start) on the overworld.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "zero-timer-bluff",
+      "title": "Called the bluff",
+      "description": "Let the Continue? countdown hit zero and realised it never kicks you out.",
+      "hidden": true,
+      "triggerHint": "Wait out the decorative countdown on /contact.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "off-the-grid",
+      "title": "Off the grid",
+      "description": "Walked past the edge of the measurement plane just to see if there's collision.",
+      "hidden": true,
+      "triggerHint": "Walk to the outer boundary of the overworld blockout.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "no-hud-no-problem",
+      "title": "Calm under pressure",
+      "description": "Enabled Calm mode. Quiet grid, zero flashes, full signal.",
+      "hidden": false,
+      "triggerHint": "Toggle Calm mode from boot or the Pause Menu.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "save-file-loaded",
+      "title": "Save file loaded",
+      "description": "Checked the quest log, education tree, and résumé PDF.",
+      "hidden": false,
+      "triggerHint": "Visit /about and inspect experience or education entries.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "keyboard-only-run",
+      "title": "Keyboard-only run",
+      "description": "Navigated the overworld without touching the mouse.",
+      "hidden": true,
+      "triggerHint": "Use keyboard navigation across multiple worlds without pointer input.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "speedrun-pb",
+      "title": "Any% recruiter PB",
+      "description": "Reached the résumé and contact links in under 20 seconds.",
+      "hidden": true,
+      "triggerHint": "Reach /about or /contact within 20 seconds of session start.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    },
+    {
+      "id": "design-note-collector",
+      "title": "Annotated build",
+      "description": "Read the designer's note tucked inside a project toy.",
+      "hidden": true,
+      "triggerHint": "Open a Design note hotspot inside any project world.",
+      "draftVoiceApproval": "[[NEEDS: Karthic approval]]"
+    }
+  ]
+}

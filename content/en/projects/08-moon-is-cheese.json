@@ -1,0 +1,119 @@
+{
+  "slug": "moon-is-cheese",
+  "order": 8,
+  "title": "Moon is Cheese",
+  "track": "Personal",
+  "shortSummary": "2D platform fantasy adventure: exploration, collecting keys, backtracking to once-inaccessible areas, with a small kid as protagonist.",
+  "disciplines": [
+    "Level Design",
+    "Narrative Design",
+    "Developer"
+  ],
+  "tagFixesApplied": [
+    "Fixed 'Devloper' typo to 'Developer'."
+  ],
+  "toy": {
+    "id": "moon-is-cheese-toy",
+    "title": "Cheese Moon Backtracking Loop",
+    "concept": "A procedurally holed (SDF) cheese moon. Grab a key, return to a previously locked area, and see the backtracking loop light up.",
+    "illustrative": false,
+    "controlsHint": "Move & jump · Collect key · Backtrack to locked gate to reveal the loop.",
+    "designNote": "[[NEEDS: real sentence from Karthic]]"
+  },
+  "mediaSlots": [
+    {
+      "id": "mic-hero",
+      "kind": "video",
+      "src": "[[NEEDS: Moon is Cheese gameplay video or screenshots from Behance 158070871]]",
+      "alt": "Moon is Cheese gameplay capture",
+      "xrayMode": "Final"
+    }
+  ],
+  "modules": {
+    "snapshot": {
+      "role": "[[NEEDS: Karthic's exact role on Moon is Cheese (tagged Level, Narrative, Developer)]]",
+      "teamSize": "[[NEEDS: team size for Moon is Cheese]]",
+      "duration": "[[NEEDS: development duration for Moon is Cheese]]",
+      "engine": "[[NEEDS: engine used for Moon is Cheese]]",
+      "platforms": ["[[NEEDS: target platforms for Moon is Cheese]]"],
+      "status": "[[NEEDS: project status for Moon is Cheese]]",
+      "releaseDate": "[[NEEDS: completion or release date for Moon is Cheese]]",
+      "links": [
+        {
+          "label": "Behance Case Study",
+          "url": "https://www.behance.net/gallery/158070871",
+          "actionType": "[[NEEDS: confirm Play/Watch/Read]]",
+          "platform": "Behance",
+          "needsConfirmation": true
+        }
+      ]
+    },
+    "problem": "[[NEEDS: 1–2 sentence design problem statement for Moon is Cheese]]",
+    "pillars": "[[NEEDS: up to 3 design pillars for Moon is Cheese]]",
+    "coreLoop": {
+      "summary": "Explore the world, spot locked areas, collect keys, and backtrack to open previously inaccessible paths.",
+      "diagramType": "animated-drawn",
+      "nodes": [
+        "Explore",
+        "Spot Locked Gate",
+        "Collect Key",
+        "Backtrack & Unlock"
+      ],
+      "edges": [
+        { "from": "Explore", "to": "Spot Locked Gate" },
+        { "from": "Spot Locked Gate", "to": "Collect Key" },
+        { "from": "Collect Key", "to": "Backtrack & Unlock" },
+        { "from": "Backtrack & Unlock", "to": "Explore", "label": "New region" }
+      ]
+    },
+    "systems": [
+      {
+        "name": "Key-Gated Backtracking",
+        "summary": "Metroidvania-style exploration loop using keys to recontextualize earlier spaces.",
+        "instrumentId": "difficulty-vs-skill",
+        "details": "[[NEEDS: level connectivity and backtracking design notes for Moon is Cheese]]"
+      }
+    ],
+    "levels": {
+      "summary": "[[NEEDS: world map and backtracking flow notes for Moon is Cheese]]",
+      "supportsXray": true,
+      "xrayModes": ["Final", "Blockout", "Systems", "Numbers"],
+      "blockoutMedia": [],
+      "finalMedia": []
+    },
+    "numbers": {
+      "approved": false,
+      "illustrativeOnly": false,
+      "note": "[[NEEDS: approved tuning values for Moon is Cheese, if any]]",
+      "tables": []
+    },
+    "iterationLog": [
+      {
+        "stage": "Playtest & Tuning",
+        "observation": "[[NEEDS: what playtesters did in Moon is Cheese]]",
+        "change": "[[NEEDS: what Karthic changed in response]]"
+      }
+    ],
+    "outcome": {
+      "outcome": "[[NEEDS: outcome or learnings from Moon is Cheese]]",
+      "whatIdChange": "[[NEEDS: what Karthic would change now on Moon is Cheese]]"
+    },
+    "creditsAndLinks": {
+      "credits": [
+        {
+          "name": "Karthic Chandran",
+          "role": "[[NEEDS: confirm full credits for Moon is Cheese]]"
+        }
+      ],
+      "links": [
+        {
+          "label": "Behance Case Study (158070871)",
+          "url": "https://www.behance.net/gallery/158070871",
+          "actionType": "[[NEEDS: confirm Play/Watch/Read]]",
+          "platform": "Behance",
+          "needsConfirmation": true
+        }
+      ]
+    }
+  }
+}

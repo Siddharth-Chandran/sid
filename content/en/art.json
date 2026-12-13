@@ -1,0 +1,45 @@
+{
+  "locale": "en",
+  "title": "Art & Craft",
+  "subtitle": "3D models and stop-motion experiments outside game systems. Originals hosted on Behance until local viewer assets are supplied.",
+  "collections": [
+    {
+      "id": "3d-models",
+      "title": "3D Models",
+      "behanceGalleryId": "157767925",
+      "behanceUrl": "https://behance.net/gallery/157767925",
+      "description": "3D modeling work published on Behance.",
+      "viewerType": "glb-viewer",
+      "assetSlots": [
+        {
+          "id": "3d-model-slot-1",
+          "title": "[[NEEDS: 3D model title and description from Behance 157767925]]",
+          "src": "[[NEEDS: self-hosted .glb asset exported from Karthic's 3D Models Behance 157767925]]",
+          "poster": "[[NEEDS: poster render image for 3D Models slot 1]]"
+        },
+        {
+          "id": "3d-model-slot-2",
+          "title": "[[NEEDS: 3D model title and description from Behance 157767925]]",
+          "src": "[[NEEDS: self-hosted .glb asset exported from Karthic's 3D Models Behance 157767925]]",
+          "poster": "[[NEEDS: poster render image for 3D Models slot 2]]"
+        }
+      ]
+    },
+    {
+      "id": "stop-motion",
+      "title": "Stop Motion",
+      "behanceGalleryId": "157743783",
+      "behanceUrl": "https://behance.net/gallery/157743783",
+      "description": "Stop-motion work published on Behance.",
+      "viewerType": "frame-sequence",
+      "assetSlots": [
+        {
+          "id": "stop-motion-slot-1",
+          "title": "[[NEEDS: Stop Motion piece title and frame rate from Behance 157743783]]",
+          "src": "[[NEEDS: self-hosted stop-motion video or frame sequence from Behance 157743783]]",
+          "poster": "[[NEEDS: still frame poster for Stop Motion slot 1]]"
+        }
+      ]
+    }
+  ]
+}
