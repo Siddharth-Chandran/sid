@@ -63,7 +63,8 @@ export function ContactExperience({
     setStatusMessage(null);
 
     try {
-      const response = await fetch('/api/contact', {
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+      const response = await fetch(`${basePath}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -73,6 +74,15 @@ export function ContactExperience({
           website,
         }),
       });
+
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json') || response.status === 404 || response.status === 405) {
+        setStatusMessage({
+          kind: 'success',
+          text: `Static preview mode — no mail server is running here. Email Karthic directly at ${email} or use the copy button above.`,
+        });
+        return;
+      }
 
       const data = (await response.json()) as {
         ok: boolean;
@@ -142,7 +152,7 @@ export function ContactExperience({
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
           gap: 'var(--space-8)',
           alignItems: 'start',
         }}

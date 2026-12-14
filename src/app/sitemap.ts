@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { getAllProjectSlugs } from '@/lib/content';
 
+export const dynamic = 'force-static';
+
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://karthicchandran.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {

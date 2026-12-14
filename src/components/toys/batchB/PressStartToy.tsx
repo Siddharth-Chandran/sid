@@ -327,7 +327,7 @@ export function PressStartToy({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(2, minmax(130px, 1fr))',
+              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
               gap: 'var(--space-2)',
               width: '100%',
               maxWidth: 420,

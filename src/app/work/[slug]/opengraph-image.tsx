@@ -1,9 +1,14 @@
 import { ImageResponse } from 'next/og';
-import { getProjectBySlug, getWorldPalette } from '@/lib/content';
+import { getAllProjectSlugs, getProjectBySlug, getWorldPalette } from '@/lib/content';
 
+export const dynamic = 'force-static';
 export const alt = 'Project Case Study — Karthic Chandran';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
+
+export function generateStaticParams() {
+  return getAllProjectSlugs().map((slug) => ({ slug }));
+}
 
 export default async function ProjectOpenGraphImage({
   params,

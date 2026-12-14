@@ -293,9 +293,8 @@ export function AnimatedCoreLoop({
         <svg
           viewBox={`0 0 ${SVG_W} ${SVG_H}`}
           width="100%"
-          height="auto"
           aria-hidden="true"
-          style={{ display: 'block', overflow: 'visible', maxHeight: 104 }}
+          style={{ width: '100%', height: 'auto', display: 'block', overflow: 'visible', maxHeight: 104 }}
         >
           {/* Vertical taps from cards down to forward rail */}
           {nodeXs.map((nx, idx) => (

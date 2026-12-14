@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getArtContent, isNeedsMarker } from '@/lib/content';
 import { NeedsNote } from '@/components/chrome/NeedsNote';
 import { WatchIcon } from '@/components/icons';
+import { ArtViewerMount } from '@/components/art/ArtViewerMount';
 
 export const metadata: Metadata = {
   title: 'Art & Craft — 3D Models & Stop Motion',
@@ -33,7 +34,12 @@ export default function ArtPage() {
         </p>
       </header>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 'var(--space-6)' }}>
+      {/* Interactive 3D Turntable & 24-Frame Stop-Motion Scrubber (graceful non-WebGL handling in Recruiter Mode) */}
+      <ArtViewerMount art={art} />
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+        <span className="field-label">BEHANCE ARCHIVE & DROP-IN ASSET SLOTS</span>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: 'var(--space-6)' }}>
         {art.collections.map((collection) => (
           <section
             key={collection.id}
@@ -93,6 +99,7 @@ export default function ArtPage() {
             </a>
           </section>
         ))}
+        </div>
       </div>
     </div>
   );

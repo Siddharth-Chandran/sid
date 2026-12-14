@@ -115,6 +115,7 @@ export interface PlaytestState {
   pauseOpen: boolean;
   pauseTab: PauseTabId;
   fastTravelOpen: boolean;
+  modalTrigger: 'pointer' | 'keyboard';
 
   // Local Telemetry & Achievements
   telemetry: SessionTelemetry;
@@ -141,9 +142,9 @@ export interface PlaytestState {
   updateSound: (patch: Partial<SoundSettings>) => void;
   setInputDevice: (device: InputDevice) => void;
   setWorldCoords: (coords: WorldCoords) => void;
-  setPauseOpen: (open: boolean, tab?: PauseTabId) => void;
+  setPauseOpen: (open: boolean, tab?: PauseTabId, trigger?: 'pointer' | 'keyboard') => void;
   setPauseTab: (tab: PauseTabId) => void;
-  setFastTravelOpen: (open: boolean) => void;
+  setFastTravelOpen: (open: boolean, trigger?: 'pointer' | 'keyboard') => void;
   recordRouteVisit: (route: string) => void;
   recordPaintedWorld: (slug: string) => void;
   recordToyInteraction: (toyId: string) => void;
@@ -199,6 +200,7 @@ export const usePlaytestStore = create<PlaytestState>((set, get) => ({
   pauseOpen: false,
   pauseTab: 'graphics',
   fastTravelOpen: false,
+  modalTrigger: 'pointer',
 
   telemetry: {
     startedAt: Date.now(),
@@ -352,11 +354,12 @@ export const usePlaytestStore = create<PlaytestState>((set, get) => ({
 
   setWorldCoords: (worldCoords) => set({ worldCoords }),
 
-  setPauseOpen: (pauseOpen, tab) => {
+  setPauseOpen: (pauseOpen, tab, trigger = 'pointer') => {
     set((state) => ({
       pauseOpen,
       pauseTab: tab ?? state.pauseTab,
       fastTravelOpen: pauseOpen ? false : state.fastTravelOpen,
+      modalTrigger: trigger,
     }));
     if (pauseOpen && get().telemetry.toysInteracted.length === 0) {
       get().unlockAchievement('pause-menu-inspector');
@@ -365,10 +368,11 @@ export const usePlaytestStore = create<PlaytestState>((set, get) => ({
 
   setPauseTab: (pauseTab) => set({ pauseTab }),
 
-  setFastTravelOpen: (fastTravelOpen) => {
+  setFastTravelOpen: (fastTravelOpen, trigger = 'pointer') => {
     set((state) => ({
       fastTravelOpen,
       pauseOpen: fastTravelOpen ? false : state.pauseOpen,
+      modalTrigger: trigger,
       telemetry: fastTravelOpen
         ? { ...state.telemetry, fastTravelCount: state.telemetry.fastTravelCount + 1 }
         : state.telemetry,

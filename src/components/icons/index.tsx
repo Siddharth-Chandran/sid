@@ -17,11 +17,27 @@ const baseProps = (size: number) => ({
   'aria-hidden': true as const,
 });
 
-export function CrosshairIcon({ size = 20, ...props }: IconProps) {
+/**
+ * Authored natively at 16x16 (viewBox="0 0 16 16", flexShrink: 0)
+ * per FIGMA_HANDOFF.md §5.4 #4 so HUD crosshair ticks never clip.
+ */
+export function CrosshairIcon({ size = 16, style, ...props }: IconProps) {
   return (
-    <svg {...baseProps(size)} {...props}>
-      <circle cx="12" cy="12" r="5" />
-      <path d="M12 2v5M12 17v5M2 12h5M17 12h5" />
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+      aria-hidden="true"
+      style={{ flexShrink: 0, display: 'block', ...style }}
+      {...props}
+    >
+      <circle cx="8" cy="8" r="3.5" />
+      <path d="M8 1.25v2.25M8 12.5v2.25M1.25 8h2.25M12.5 8h2.25" />
     </svg>
   );
 }

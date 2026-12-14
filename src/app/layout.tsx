@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Suspense, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource/ibm-plex-sans/400.css';
@@ -52,13 +52,16 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const PREPAINT_MODE_SCRIPT = `try{var p=new URLSearchParams(location.search);if(p.get('mode')==='fast'){var r=document.documentElement;r.setAttribute('data-mode','recruiter');r.setAttribute('data-theme','light');}}catch(e){}`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-mode="experience" data-theme="dark">
+    <html lang="en" data-mode="experience" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PREPAINT_MODE_SCRIPT }} />
+      </head>
       <body>
-        <Suspense fallback={null}>
-          <AppShell>{children}</AppShell>
-        </Suspense>
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

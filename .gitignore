@@ -31,3 +31,11 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# QA, audit & build helpers
+lh-*.json
+.lighthouseci/
+*.log
+.impeccable/questions/
+.impeccable/review/
+.tmp-api-backup/

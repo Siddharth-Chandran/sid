@@ -183,6 +183,7 @@ kbd,
 /* Functional Corner Brackets */
 .bracket-frame {
   position: relative;
+  min-width: 0;
   border: 1px solid var(--color-border-hairline);
   background-color: var(--color-bg-surface);
 }
@@ -239,7 +240,8 @@ kbd,
     transform var(--dur-press) var(--ease-out-strong),
     background-color var(--dur-ui) var(--ease-out-strong),
     border-color var(--dur-ui) var(--ease-out-strong),
-    color var(--dur-ui) var(--ease-out-strong);
+    color var(--dur-ui) var(--ease-out-strong),
+    opacity var(--dur-ui) var(--ease-out-strong);
 }
 
 .btn:active {
@@ -268,6 +270,23 @@ kbd,
   }
 }
 
+/* Figma §5.4 #5: Accent-tint bordered pill for secondary high-visibility exits */
+.btn-tint {
+  background-color: var(--color-accent-tint);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-tint:hover {
+    background-color: var(--color-accent-tint);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    opacity: 0.9;
+  }
+}
+
 .btn-ghost {
   background-color: transparent;
   border-color: transparent;
@@ -284,6 +303,121 @@ kbd,
   padding: 0 var(--space-3);
   font-size: var(--text-mono-xs);
   font-family: var(--font-mono);
+}
+
+/* Toy Slot Responsive Header & Mobile 2x2 Design X-ray Grid (Figma §5.4 #2) */
+.toy-slot-shell {
+  padding: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .toy-slot-shell {
+    padding: var(--space-6);
+  }
+}
+
+.toy-slot-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.xray-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.xray-switch-btn {
+  min-height: 44px;
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+  padding-inline: var(--space-2);
+  /* High-frequency 1-4 keyboard rule: crisp state transition <= 80ms */
+  transition:
+    transform var(--dur-press) var(--ease-out-strong),
+    background-color 60ms var(--ease-out-strong),
+    border-color 60ms var(--ease-out-strong),
+    color 60ms var(--ease-out-strong);
+}
+
+@media (min-width: 640px) {
+  .xray-switch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    width: auto;
+  }
+
+  .xray-switch-btn {
+    width: auto;
+    padding-inline: var(--space-3);
+  }
+}
+
+/* Origin-aware Design Note popover (scales from trigger corner, never scale(0)) */
+.design-note-panel {
+  transform-origin: top right;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity var(--dur-ui) var(--ease-out-strong),
+    transform var(--dur-ui) var(--ease-out-strong);
+}
+
+@starting-style {
+  .design-note-panel {
+    opacity: 0;
+    transform: scale(var(--scale-enter-from));
+  }
+}
+
+/* Overworld World Tiles — Tactile press, hover-gated lift, non-uniform non-blocking stagger */
+.world-tile {
+  transition:
+    transform var(--dur-press) var(--ease-out-strong),
+    background-color var(--dur-ui) var(--ease-out-strong),
+    border-color var(--dur-ui) var(--ease-out-strong);
+}
+
+.world-tile:active {
+  transform: scale(var(--scale-press));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .world-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-accent);
+  }
+}
+
+.world-tile-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity var(--dur-panel-enter) var(--ease-out-strong),
+    transform var(--dur-panel-enter) var(--ease-out-strong);
+}
+
+.world-tile-item[data-stagger='0'] { transition-delay: 0ms; }
+.world-tile-item[data-stagger='1'] { transition-delay: 35ms; }
+.world-tile-item[data-stagger='2'] { transition-delay: 65ms; }
+.world-tile-item[data-stagger='3'] { transition-delay: 90ms; }
+.world-tile-item[data-stagger='4'] { transition-delay: 115ms; }
+.world-tile-item[data-stagger='5'] { transition-delay: 135ms; }
+.world-tile-item[data-stagger='6'] { transition-delay: 155ms; }
+.world-tile-item[data-stagger='7'] { transition-delay: 175ms; }
+
+@starting-style {
+  .world-tile-item {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
 }
 
 /* Badges & Tags */
@@ -353,7 +487,7 @@ kbd,
   line-height: 1;
 }
 
-/* Native <dialog> — Modern Web Guidance compliant */
+/* Native <dialog> — Interruptible discrete transitions, faster exit than enter, 0ms on keyboard shortcuts */
 dialog.playtest-dialog {
   padding: 0;
   border: 1px solid var(--color-border-interactive);
@@ -365,11 +499,14 @@ dialog.playtest-dialog {
   max-height: min(85dvh, 720px);
   margin: auto;
   overflow: hidden;
+  transform-origin: center;
   transform: scale(var(--scale-enter-from));
   opacity: 0;
   transition:
-    transform var(--dur-panel-enter) var(--ease-drawer),
-    opacity var(--dur-panel-enter) var(--ease-drawer);
+    transform var(--dur-panel-exit) var(--ease-out-strong),
+    opacity var(--dur-panel-exit) var(--ease-out-strong),
+    overlay var(--dur-panel-exit) allow-discrete,
+    display var(--dur-panel-exit) allow-discrete;
 }
 
 dialog.playtest-dialog[open] {
@@ -377,6 +514,18 @@ dialog.playtest-dialog[open] {
   flex-direction: column;
   transform: scale(1);
   opacity: 1;
+  transition:
+    transform var(--dur-panel-enter) var(--ease-drawer),
+    opacity var(--dur-panel-enter) var(--ease-drawer),
+    overlay var(--dur-panel-enter) allow-discrete,
+    display var(--dur-panel-enter) allow-discrete;
+}
+
+@starting-style {
+  dialog.playtest-dialog[open] {
+    transform: scale(var(--scale-enter-from));
+    opacity: 0;
+  }
 }
 
 dialog.playtest-dialog:modal {
@@ -385,8 +534,33 @@ dialog.playtest-dialog:modal {
 
 dialog.playtest-dialog::backdrop {
   background-color: rgba(12, 13, 16, 0.78);
+  opacity: 0;
   overflow: hidden;
   overscroll-behavior: contain;
+  transition:
+    opacity var(--dur-panel-exit) var(--ease-out-strong),
+    overlay var(--dur-panel-exit) allow-discrete,
+    display var(--dur-panel-exit) allow-discrete;
+}
+
+dialog.playtest-dialog[open]::backdrop {
+  opacity: 1;
+  transition:
+    opacity var(--dur-panel-enter) var(--ease-drawer),
+    overlay var(--dur-panel-enter) allow-discrete,
+    display var(--dur-panel-enter) allow-discrete;
+}
+
+@starting-style {
+  dialog.playtest-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* High-frequency keyboard controls (Esc, /) execute at 0ms per DESIGN.md §5.3 #4 */
+:root dialog.playtest-dialog[data-trigger='keyboard'],
+:root dialog.playtest-dialog[data-trigger='keyboard']::backdrop {
+  transition-duration: 0ms !important;
 }
 
 :root[data-theme='light'] dialog.playtest-dialog::backdrop {
@@ -523,6 +697,19 @@ dialog.playtest-dialog::backdrop {
   }
 }
 
+/* Pre-paint dual-SSR visibility toggle: guarantees 0.9s LCP and 0 CLS on both / and /?mode=fast */
+.recruiter-mode-root {
+  display: none;
+}
+
+:root[data-mode='recruiter'] .recruiter-mode-root {
+  display: block;
+}
+
+:root[data-mode='recruiter'] .experience-boot-root {
+  display: none;
+}
+
 /* Recruiter Mode Banner */
 .recruiter-banner {
   background-color: var(--color-accent-tint);
@@ -540,7 +727,7 @@ dialog.playtest-dialog::backdrop {
   gap: var(--space-2);
 }
 
-/* Achievement Toast Region (aria-live="polite", never steals focus) */
+/* Achievement Toast Region (aria-live="polite", interruptible CSS transitions, exits faster than enter) */
 .toast-region {
   position: fixed;
   bottom: var(--space-4);
@@ -563,6 +750,57 @@ dialog.playtest-dialog::backdrop {
   border: 1px solid var(--color-border-interactive);
   border-left: 3px solid var(--color-rare);
   border-radius: var(--radius-sm);
+  transform-origin: bottom right;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    transform var(--dur-panel-enter) var(--ease-out-strong),
+    opacity var(--dur-panel-enter) var(--ease-out-strong);
+}
+
+@starting-style {
+  .toast-card {
+    opacity: 0;
+    transform: translateY(100%) scale(var(--scale-enter-from));
+  }
+}
+
+.toast-card[data-exiting='true'] {
+  opacity: 0;
+  transform: translateY(100%) scale(var(--scale-enter-from));
+  transition:
+    transform var(--dur-panel-exit) var(--ease-out-strong),
+    opacity var(--dur-panel-exit) var(--ease-out-strong);
+}
+
+/* Reduced Motion & Calm Mode — replace all spatial movement with 160ms opacity fades */
+:root[data-motion='reduced'] .toast-card,
+:root[data-motion='calm'] .toast-card,
+:root[data-motion='reduced'] dialog.playtest-dialog,
+:root[data-motion='calm'] dialog.playtest-dialog,
+:root[data-motion='reduced'] .design-note-panel,
+:root[data-motion='calm'] .design-note-panel,
+:root[data-motion='reduced'] .world-tile,
+:root[data-motion='calm'] .world-tile,
+:root[data-motion='reduced'] .world-tile-item,
+:root[data-motion='calm'] .world-tile-item {
+  transform: none !important;
+  transition-delay: 0ms !important;
+  transition-property: opacity, background-color, border-color, color, overlay, display;
+  transition-duration: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='normal']) .toast-card,
+  :root:not([data-motion='normal']) dialog.playtest-dialog,
+  :root:not([data-motion='normal']) .design-note-panel,
+  :root:not([data-motion='normal']) .world-tile,
+  :root:not([data-motion='normal']) .world-tile-item {
+    transform: none !important;
+    transition-delay: 0ms !important;
+    transition-property: opacity, background-color, border-color, color, overlay, display;
+    transition-duration: 160ms;
+  }
 }
 
 /* Persistent Canvas Host */

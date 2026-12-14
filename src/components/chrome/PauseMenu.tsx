@@ -26,6 +26,7 @@ export function PauseMenu() {
 
   const pauseOpen = usePlaytestStore((s) => s.pauseOpen);
   const pauseTab = usePlaytestStore((s) => s.pauseTab);
+  const modalTrigger = usePlaytestStore((s) => s.modalTrigger);
   const setPauseOpen = usePlaytestStore((s) => s.setPauseOpen);
   const setPauseTab = usePlaytestStore((s) => s.setPauseTab);
 
@@ -110,10 +111,13 @@ export function PauseMenu() {
     <dialog
       ref={dialogRef}
       className="playtest-dialog"
+      data-trigger={modalTrigger}
       aria-labelledby="pause-menu-title"
       {...({ closedby: 'any' } as Record<string, string>)}
     >
-      <div
+      {pauseOpen ? (
+        <>
+          <div
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -464,7 +468,7 @@ export function PauseMenu() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 200px), 1fr))',
                   gap: 'var(--space-2)',
                 }}
               >
@@ -528,6 +532,8 @@ export function PauseMenu() {
           </section>
         )}
       </div>
+        </>
+      ) : null}
     </dialog>
   );
 }

@@ -9,6 +9,7 @@ import type {
   ProjectLink,
 } from '@content/schema';
 import { ToySlot } from '@/components/toys/ToySlot';
+import { AnimatedCoreLoop, type CoreLoopStep } from '@/components/work/AnimatedCoreLoop';
 import { NeedsNote } from '@/components/chrome/NeedsNote';
 import { getWorldPalette, isNeedsMarker } from '@/lib/content';
 import { PlayIcon, ReadIcon, WatchIcon } from '@/components/icons';
@@ -103,7 +104,7 @@ export function CaseStudyView({
         <dl
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
             gap: 'var(--space-4)',
             margin: 0,
           }}
@@ -143,7 +144,7 @@ export function CaseStudyView({
       </section>
 
       {/* Module 2 & 3: Problem + Pillars */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-6)' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 'var(--space-6)' }}>
         <section aria-labelledby="mod-problem" className="bracket-frame" style={{ padding: 'var(--space-6)', display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
           <div className="field-label">02 // {h.problem}</div>
           <h2 id="mod-problem" style={{ fontSize: 'var(--text-heading-sm)' }}>{h.problem}</h2>
@@ -169,60 +170,50 @@ export function CaseStudyView({
         </section>
       </div>
 
-      {/* Module 4: Core Loop (Drawn SVG diagram, not screenshot) */}
+      {/* Module 4: Core Loop (Animated drawn SVG diagram, never a screenshot) */}
       <section aria-labelledby="mod-loop" className="bracket-frame" style={{ padding: 'var(--space-6)', display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
         <div className="field-label">04 // {h.coreLoop}</div>
         <h2 id="mod-loop" style={{ fontSize: 'var(--text-heading-sm)' }}>{h.coreLoop}</h2>
         <p style={{ color: 'var(--color-text-muted)' }}>{modules.coreLoop.summary}</p>
-        <div
-          className="drafting-grid"
-          style={{
-            padding: 'var(--space-6)',
-            border: '1px solid var(--color-border-hairline)',
-            backgroundColor: 'var(--color-bg-ground)',
-          }}
-        >
-          <ol
-            style={{
-              listStyle: 'none',
-              padding: 0,
-              margin: 0,
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              gap: 'var(--space-3)',
-            }}
-          >
-            {modules.coreLoop.nodes.map((node, idx) => (
-              <li key={node} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-3)' }}>
-                <span
-                  style={{
-                    padding: 'var(--space-2) var(--space-4)',
-                    border: `1px solid ${palette.primary}`,
-                    backgroundColor: 'var(--color-bg-surface)',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: 'var(--text-mono-xs)',
-                  }}
-                >
-                  {idx + 1}. {node}
-                </span>
-                <span className="mono" aria-hidden="true" style={{ color: 'var(--color-accent)' }}>
-                  →
-                </span>
-              </li>
-            ))}
-            <li className="mono" style={{ fontSize: 'var(--text-mono-xs)', color: 'var(--color-text-muted)' }}>
-              [Repeat Loop]
-            </li>
-          </ol>
-        </div>
+        {(() => {
+          const nodes = modules.coreLoop.nodes;
+          const edges = modules.coreLoop.edges;
+          const returnEdge = edges.find(
+            (edge) =>
+              nodes.length > 1 &&
+              edge.from === nodes[nodes.length - 1] &&
+              edge.to === nodes[0]
+          );
+          const steps: CoreLoopStep[] = nodes.map((node, idx) => {
+            const outgoing = edges.find((edge) => edge.from === node);
+            const detail = outgoing?.label
+              ? `${outgoing.label} → ${outgoing.to}`
+              : outgoing?.to
+                ? `Feeds into ${outgoing.to}`
+                : `Loop stage ${idx + 1}`;
+            return {
+              stepNumber: idx + 1,
+              label: node,
+              detail,
+            };
+          });
+          const returnEdgeLabel = returnEdge?.label || 'Repeat loop';
+          return (
+            <AnimatedCoreLoop
+              steps={steps}
+              returnEdgeLabel={returnEdgeLabel}
+              accentColor={palette.primary}
+              xrayMode={xrayMode}
+            />
+          );
+        })()}
       </section>
 
       {/* Module 5: Systems */}
       <section aria-labelledby="mod-systems" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
         <div className="field-label">05 // {h.ownedHeading}</div>
         <h2 id="mod-systems">{h.systems}</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 'var(--space-4)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 'var(--space-4)' }}>
           {modules.systems.map((sys) => (
             <article
               key={sys.name}
@@ -262,7 +253,7 @@ export function CaseStudyView({
         )}
 
         {/* In-scene Media Monitor slots */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 'var(--space-4)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 'var(--space-4)' }}>
           {project.mediaSlots.map((slot, i) => (
             <div
               key={slot.id}
@@ -393,7 +384,7 @@ export function CaseStudyView({
       </section>
 
       {/* Module 9: Outcome & What I'd Change */}
-      <section aria-labelledby="mod-outcome" className="bracket-frame" style={{ padding: 'var(--space-6)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 'var(--space-6)' }}>
+      <section aria-labelledby="mod-outcome" className="bracket-frame" style={{ padding: 'var(--space-6)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 'var(--space-6)' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
           <div className="field-label">09 // {h.outcome}</div>
           <h2 id="mod-outcome" style={{ fontSize: 'var(--text-heading-sm)' }}>Outcome</h2>

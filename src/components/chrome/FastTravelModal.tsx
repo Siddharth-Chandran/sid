@@ -21,10 +21,13 @@ export function FastTravelModal() {
   const [query, setQuery] = useState('');
 
   const fastTravelOpen = usePlaytestStore((s) => s.fastTravelOpen);
+  const modalTrigger = usePlaytestStore((s) => s.modalTrigger);
+  const paintedWorlds = usePlaytestStore((s) => s.telemetry.paintedWorlds);
   const setFastTravelOpen = usePlaytestStore((s) => s.setFastTravelOpen);
   const unlockAchievement = usePlaytestStore((s) => s.unlockAchievement);
 
   const targets = useMemo<TravelTarget[]>(() => {
+    if (!fastTravelOpen) return [];
     const core: TravelTarget[] = [
       { id: 'home', label: 'Overworld', subtitle: 'Playable blockout hub', href: '/', group: 'Core Routes' },
       { id: 'recruiter', label: 'Recruiter Mode', subtitle: 'Zero-WebGL instant summary (?mode=fast)', href: '/?mode=fast', group: 'Core Routes' },
@@ -46,7 +49,7 @@ export function FastTravelModal() {
     }));
 
     return [...core, ...projectTargets];
-  }, []);
+  }, [fastTravelOpen]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -114,10 +117,13 @@ export function FastTravelModal() {
     <dialog
       ref={dialogRef}
       className="playtest-dialog"
+      data-trigger={modalTrigger}
       aria-labelledby="fast-travel-title"
       {...({ closedby: 'any' } as Record<string, string>)}
     >
-      <div
+      {fastTravelOpen ? (
+        <>
+          <div
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -186,33 +192,75 @@ export function FastTravelModal() {
             No matching destinations. Press Esc to close.
           </p>
         ) : (
-          filtered.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className="btn"
-              onClick={() => jumpTo(item)}
-              style={{
-                justifyContent: 'space-between',
-                textAlign: 'left',
-                paddingBlock: 'var(--space-3)',
-                height: 'auto',
-              }}
-            >
-              <span style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                <span style={{ fontWeight: 600 }}>{item.label}</span>
+          filtered.map((item) => {
+            const isPainted = item.isProject && paintedWorlds.includes(item.id);
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className="btn fast-travel-row"
+                onClick={() => jumpTo(item)}
+                style={{
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: 12,
+                  width: '100%',
+                  textAlign: 'left',
+                  paddingBlock: 'var(--space-3)',
+                  height: 'auto',
+                }}
+              >
                 <span
-                  className="mono"
-                  style={{ fontSize: 'var(--text-mono-xs)', color: 'var(--color-text-muted)' }}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 3,
+                    minWidth: 0,
+                    flex: 1,
+                  }}
                 >
-                  {item.subtitle}
+                  <span
+                    style={{
+                      fontWeight: 600,
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {item.label}
+                  </span>
+                  <span
+                    className="mono"
+                    style={{
+                      fontSize: 'var(--text-mono-xs)',
+                      color: 'var(--color-text-muted)',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {item.subtitle}
+                  </span>
                 </span>
-              </span>
-              <span className="badge">{item.href}</span>
-            </button>
-          ))
+                {item.isProject ? (
+                  <span
+                    className={`badge ${isPainted ? 'badge-accent' : ''}`}
+                    style={{ flexShrink: 0 }}
+                  >
+                    {isPainted ? 'PAINTED' : 'GRAY-BOX'}
+                  </span>
+                ) : (
+                  <span className="badge" style={{ flexShrink: 0 }}>
+                    {item.href}
+                  </span>
+                )}
+              </button>
+            );
+          })
         )}
       </div>
+        </>
+      ) : null}
     </dialog>
   );
 }

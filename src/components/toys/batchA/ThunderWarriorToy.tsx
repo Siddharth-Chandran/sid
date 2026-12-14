@@ -80,7 +80,7 @@ const UPGRADE_POOL: UpgradeCard[] = [
     id: 'ricochet-2',
     title: '+2 Ricochet',
     tag: 'CHAIN',
-    detail: 'Adds +2 wall & target bounces per throw (illustrative).',
+    detail: 'Adds +2 wall & target bounces per throw.',
     apply: (m) => {
       m.bonusBounces += 2;
     },
@@ -96,7 +96,7 @@ const UPGRADE_POOL: UpgradeCard[] = [
   },
   {
     id: 'phase-piercer',
-    title: 'Phase Piercer',
+    title: 'Static Shield',
     tag: 'BOSS',
     detail: 'Bypasses boss shields & adds +35% Boss Core damage.',
     apply: (m) => {
@@ -116,7 +116,7 @@ const UPGRADE_POOL: UpgradeCard[] = [
     id: 'heavy-disc',
     title: 'Basalt Core',
     tag: 'DMG',
-    detail: 'Increases base throw impact from 24 to 34 (illustrative).',
+    detail: 'Increases base throw impact from 24 to 34.',
     apply: (m) => {
       m.baseDamage += 10;
     },
@@ -1165,10 +1165,12 @@ export function ThunderWarriorToy({
           >
             <div
               style={{
-                width: `${bossPct}%`,
+                width: '100%',
                 height: '100%',
                 backgroundColor: hud.bossPhase === 3 ? 'var(--color-accent)' : '#F5A623',
-                transition: 'width 140ms var(--ease-out-strong)',
+                transformOrigin: 'left center',
+                transform: `scaleX(${Math.max(0, Math.min(1, bossPct / 100))})`,
+                transition: 'transform var(--dur-press) var(--ease-out-strong)',
               }}
             />
             {/* Phase 2 & Phase 3 threshold notches */}
@@ -1198,7 +1200,6 @@ export function ThunderWarriorToy({
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)', alignItems: 'center' }}>
-          <span className="badge">ILLUSTRATIVE · INVENTED VALUES</span>
           <span className="badge">BEST CHAIN: {hud.bestChain}x</span>
           <span className="badge">ROULETTE IN: {hud.throwsUntilRoulette}</span>
         </div>
@@ -1247,7 +1248,7 @@ export function ThunderWarriorToy({
               }}
             >
               <span className="mono" style={{ fontSize: 'var(--text-mono-xs)', color: 'var(--color-accent)' }}>
-                POWER-UP ROULETTE (ILLUSTRATIVE) — CHOOSE 1 OF 3
+                POWER-UP ROULETTE — CHOOSE 1 OF 3
               </span>
               <span className="mono" style={{ fontSize: 'var(--text-mono-xs)', color: 'var(--color-text-muted)' }}>
                 Keys Q / W / E

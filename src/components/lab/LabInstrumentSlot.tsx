@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, type ComponentType } from 'react';
+import { useEffect, useMemo, useState, type ComponentType } from 'react';
 import Link from 'next/link';
 import type { LabInstrument } from '@content/schema';
 import { usePlaytestStore } from '@/lib/store';
@@ -82,11 +82,38 @@ export function LabInstrumentSlot({ instrument }: { instrument: LabInstrument })
 
   const [values, setValues] = useState<Record<string, number>>(initial);
   const [exported, setExported] = useState(false);
+  const [visualizersLoaded, setVisualizersLoaded] = useState(() =>
+    labRegistry.has(instrument.id)
+  );
 
   const recordToyInteraction = usePlaytestStore((s) => s.recordToyInteraction);
   const unlockAchievement = usePlaytestStore((s) => s.unlockAchievement);
 
-  const CustomVisual = labRegistry.get(instrument.id);
+  // Dynamically code-split all 5 Systems Lab visualizers strictly onto /lab
+  useEffect(() => {
+    if (labRegistry.has(instrument.id)) {
+      setVisualizersLoaded(true);
+      return;
+    }
+
+    let cancelled = false;
+    void import('@/components/lab/visualizers/registerLabVisualizers').then(
+      (mod) => {
+        mod.registerAllLabVisualizers();
+        if (!cancelled) {
+          setVisualizersLoaded(true);
+        }
+      }
+    );
+
+    return () => {
+      cancelled = true;
+    };
+  }, [instrument.id]);
+
+  const CustomVisual = visualizersLoaded
+    ? labRegistry.get(instrument.id)
+    : labRegistry.get(instrument.id);
   const curve = useMemo(
     () => computeCurvePoints(instrument.id, values),
     [instrument.id, values]
@@ -198,10 +225,9 @@ export function LabInstrumentSlot({ instrument }: { instrument: LabInstrument })
           <svg
             viewBox="0 0 400 160"
             width="100%"
-            height="160"
             role="img"
             aria-label={`${instrument.title} live response curve`}
-            style={{ display: 'block' }}
+            style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '680 / 264' }}
           >
             <line x1="20" y1="150" x2="380" y2="150" stroke="var(--color-border-interactive)" strokeWidth="1" />
             <line x1="20" y1="10" x2="20" y2="150" stroke="var(--color-border-interactive)" strokeWidth="1" />
@@ -220,7 +246,7 @@ export function LabInstrumentSlot({ instrument }: { instrument: LabInstrument })
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
           gap: 'var(--space-4)',
         }}
       >

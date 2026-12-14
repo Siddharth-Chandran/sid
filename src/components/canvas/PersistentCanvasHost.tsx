@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react';
 import dynamic from 'next/dynamic';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { usePlaytestStore } from '@/lib/store';
 import { bindSoundEngineToStore } from '@/lib/audio/soundEngine';
 import {
@@ -47,9 +47,6 @@ export function registerPersistentScene(
 
 export function PersistentCanvasHost() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const isFastUrlMode = searchParams.get('mode') === 'fast';
-
   const mode = usePlaytestStore((s) => s.mode);
   const qualityTier = usePlaytestStore((s) => s.qualityTier);
   const resolvedTier = usePlaytestStore((s) => s.resolvedTier);
@@ -61,36 +58,84 @@ export function PersistentCanvasHost() {
   const [capabilitiesReady, setCapabilitiesReady] = useState(false);
   const [isDocumentHidden, setIsDocumentHidden] = useState(false);
   const [contextLost, setContextLost] = useState(false);
+  const [fastUrlBlocked, setFastUrlBlocked] = useState(false);
   const managerRef = useRef<AdaptiveQualityManager | null>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const frameSyncCounterRef = useRef(0);
-  const sawRecruiterRef = useRef(false);
+  const hasMountedOverworldRef = useRef(false);
 
-  if (mode === 'recruiter') {
-    sawRecruiterRef.current = true;
-  }
-  const blockForInitialFastUrl = isFastUrlMode && !sawRecruiterRef.current;
+  const isFastUrlNow = () => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('mode') === 'fast';
+  };
 
   // Bind opt-in Web Audio engine to Zustand store once across all routes
   useEffect(() => {
     return bindSoundEngineToStore();
   }, []);
 
-  // Initialize AdaptiveQualityManager once on mount
+  // Initialize AdaptiveQualityManager & WebGL ONLY on Experience Mode Overworld (`/`)
+  // (or keep alive once mounted during client navigation for Portal transitions).
+  // Per DESIGN.md §6: NEVER spin up WebGL2/Three.js in `?mode=fast`, Recruiter Mode,
+  // or cold-loaded full-page DOM reading routes (`/work/[slug]`, `/about`, `/lab`, etc.).
   useEffect(() => {
-    const caps = detectEnvironmentCapabilities();
-    const manager = new AdaptiveQualityManager(caps);
-    managerRef.current = manager;
-    const snap = manager.getSnapshot();
-    syncQualitySnapshot({
-      resolvedTier: snap.resolvedTier,
-      fps: snap.fps,
-      resolutionScale: snap.resolutionScale,
-      dprCap: snap.dprCap,
-      userOverride: snap.userOverride,
-    });
-    setCapabilitiesReady(true);
-  }, [syncQualitySnapshot]);
+    if (mode === 'recruiter' || qualityTier === 'off' || isFastUrlNow()) {
+      setFastUrlBlocked(isFastUrlNow() && mode !== 'recruiter');
+      return;
+    }
+    setFastUrlBlocked(false);
+
+    if (pathname === '/') {
+      hasMountedOverworldRef.current = true;
+    }
+
+    if (!hasMountedOverworldRef.current) {
+      return;
+    }
+
+    if (managerRef.current) {
+      setCapabilitiesReady(true);
+      return;
+    }
+
+    let cancelled = false;
+    const initManager = () => {
+      if (cancelled || usePlaytestStore.getState().mode === 'recruiter' || isFastUrlNow()) {
+        return;
+      }
+      const caps = detectEnvironmentCapabilities();
+      const manager = new AdaptiveQualityManager(caps);
+      managerRef.current = manager;
+      const snap = manager.getSnapshot();
+      syncQualitySnapshot({
+        resolvedTier: snap.resolvedTier,
+        fps: snap.fps,
+        resolutionScale: snap.resolutionScale,
+        dprCap: snap.dprCap,
+        userOverride: snap.userOverride,
+      });
+      setCapabilitiesReady(true);
+    };
+
+    // Defer WebGL2 capability probe + dynamic Three.js mount past first hydration paint
+    // so Boot UI stays responsive (Mobile TBT < 150ms) while WebGL is ready before Overworld entry.
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const idleId = win.requestIdleCallback(initManager, { timeout: 350 });
+      return () => {
+        cancelled = true;
+        win.cancelIdleCallback?.(idleId);
+      };
+    }
+    const timerId = window.setTimeout(initManager, 180);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+    };
+  }, [mode, pathname, qualityTier, syncQualitySnapshot]);
 
   // Sync user qualityTier override into manager
   useEffect(() => {
@@ -117,11 +162,8 @@ export function PersistentCanvasHost() {
     };
   }, []);
 
-  // WebGL context-loss recovery listener on any child canvas
+  // WebGL context-loss & restoration recovery listener on child canvas and window
   useEffect(() => {
-    const host = hostRef.current;
-    if (!host) return;
-
     const onContextLost = (e: Event) => {
       e.preventDefault();
       setContextLost(true);
@@ -132,19 +174,27 @@ export function PersistentCanvasHost() {
       setQualityTier('auto');
     };
 
-    host.addEventListener('webglcontextlost', onContextLost, true);
-    host.addEventListener('webglcontextrestored', onContextRestored, true);
+    const host = hostRef.current;
+    if (host) {
+      host.addEventListener('webglcontextlost', onContextLost, true);
+      host.addEventListener('webglcontextrestored', onContextRestored, true);
+    }
+    window.addEventListener('webglcontextrestored', onContextRestored, true);
+
     return () => {
-      host.removeEventListener('webglcontextlost', onContextLost, true);
-      host.removeEventListener('webglcontextrestored', onContextRestored, true);
+      if (host) {
+        host.removeEventListener('webglcontextlost', onContextLost, true);
+        host.removeEventListener('webglcontextrestored', onContextRestored, true);
+      }
+      window.removeEventListener('webglcontextrestored', onContextRestored, true);
     };
-  }, [setQualityTier]);
+  }, [capabilitiesReady, fastUrlBlocked, mode, resolvedTier, contextLost, setQualityTier]);
 
   // Lightweight fallback 60-frame benchmark ONLY if no scene component is registered
   useEffect(() => {
     if (
       !capabilitiesReady ||
-      blockForInitialFastUrl ||
+      fastUrlBlocked ||
       mode === 'recruiter' ||
       resolvedTier === 'off' ||
       isDocumentHidden
@@ -185,7 +235,7 @@ export function PersistentCanvasHost() {
     return () => window.cancelAnimationFrame(rafId);
   }, [
     capabilitiesReady,
-    blockForInitialFastUrl,
+    fastUrlBlocked,
     mode,
     resolvedTier,
     isDocumentHidden,
@@ -216,7 +266,7 @@ export function PersistentCanvasHost() {
   // Unmount completely (and skip dynamic PlaytestScene import) in Recruiter Mode, ?mode=fast, Off tier, or pre-init
   if (
     !capabilitiesReady ||
-    blockForInitialFastUrl ||
+    fastUrlBlocked ||
     mode === 'recruiter' ||
     resolvedTier === 'off' ||
     contextLost
